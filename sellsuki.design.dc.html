@@ -89,10 +89,28 @@ a:hover{color:var(--primary-hover);text-decoration:underline}
 
     <div style="flex:1 1 auto;min-width:8px"></div>
 
-    <a href="https://gitlab.sellsuki.com/sellsuki/share/sellsuki-components-upgrade" target="_blank" rel="noreferrer" style="display:flex;align-items:center;gap:7px;flex:none;height:32px;padding:0 10px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;text-decoration:none" style-hover="background:var(--muted);text-decoration:none">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
-      <span>0.27.1-beta.1</span>
-    </a>
+    <div style="position:relative;flex:none">
+      <button onClick="{{ toggleRepoMenu }}" style="{{ repoBtnStyle }}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+        <span style="{{ repoCaretStyle }}">▾</span>
+      </button>
+      <sc-if value="{{ repoMenuOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;top:40px;right:0;z-index:60;min-width:300px;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--elevation-lg);display:flex;flex-direction:column;gap:2px;animation:sskin 120ms ease-out">
+          <sc-for list="{{ repoLinks }}" as="r" hint-placeholder-count="2">
+            <a href="{{ r.url }}" target="_blank" rel="noreferrer" onClick="{{ closeRepoMenu }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--foreground);text-decoration:none" style-hover="background:var(--muted);text-decoration:none">
+              <span style="flex:1;min-width:0">
+                <span style="display:block;font-size:16px;font-weight:600">{{ r.label }}</span>
+                <span style="display:block;font-size:15px;color:var(--muted-fg);line-height:1.3;word-break:break-all">{{ r.host }}</span>
+              </span>
+              <span style="{{ r.badgeStyle }}">{{ r.badge }}</span>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{ repoMenuOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeRepoMenu }}" style="position:fixed;inset:0;z-index:34"></div>
+    </sc-if>
 
     <button onClick="{{ toggleTheme }}" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--muted-fg);cursor:pointer" style-hover="background:var(--muted)">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
@@ -121,18 +139,25 @@ a:hover{color:var(--primary-hover);text-decoration:underline}
         <div style="display:flex;flex-direction:column;gap:18px">
           <sc-for list="{{ zones }}" as="z" hint-placeholder-count="4">
             <div style="display:flex;flex-direction:column;gap:2px">
-              <div style="display:flex;flex-direction:column;gap:2px;padding:0 10px 6px">
-                <span style="{{ z.titleStyle }}">{{ z.plainTitle }}{{ z.gradTitle }}</span>
+              <div style="display:flex;flex-direction:column;gap:2px;padding:0 4px 6px">
+                <button onClick="{{ z.toggle }}" style="display:flex;align-items:center;gap:6px;width:100%;padding:4px 6px;background:transparent;border:none;border-radius:6px;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">
+                  <span style="{{ z.titleStyle }}">{{ z.plainTitle }}{{ z.gradTitle }}</span>
+                  <span style="flex:1"></span>
+                  <span style="{{ z.caretStyle }}">▾</span>
+                </button>
                 <sc-if value="{{ z.hasNote }}" hint-placeholder-val="{{ false }}">
-                  <span style="font-size:15px;color:var(--gray-400);line-height:1.3">{{ z.note }}</span>
+                  <span style="padding:0 6px;font-size:15px;color:var(--gray-400);line-height:1.3">{{ z.note }}</span>
                 </sc-if>
               </div>
-              <sc-for list="{{ z.items }}" as="it" hint-placeholder-count="3">
-                <button onClick="{{ it.go }}" style="{{ it.style }}" style-hover="{{ it.styleHover }}">
-                  <span style="flex:1;text-align:left">{{ it.label }}</span>
-                  <span style="{{ it.badgeStyle }}">{{ it.badge }}</span>
-                </button>
-              </sc-for>
+              <sc-if value="{{ z.open }}" hint-placeholder-val="{{ true }}">
+                <sc-for list="{{ z.items }}" as="it" hint-placeholder-count="3">
+                  <button onClick="{{ it.go }}" style="{{ it.style }}" style-hover="{{ it.styleHover }}">
+                    <span style="display:flex;align-items:center;justify-content:center;width:18px;flex:none;opacity:0.85">{{ it.icon }}</span>
+                    <span style="flex:1;text-align:left">{{ it.label }}</span>
+                    <span style="{{ it.badgeStyle }}">{{ it.badge }}</span>
+                  </button>
+                </sc-for>
+              </sc-if>
             </div>
           </sc-for>
           <div style="margin-top:8px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--background)">
@@ -152,8 +177,20 @@ a:hover{color:var(--primary-hover);text-decoration:underline}
 
       <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
         <div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
-          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 0 8px;text-align:center">
-            <img src="assets/sellsuki-full.svg" alt="Sellsuki" style="height:38px;width:auto;display:block;margin-bottom:6px"></img>
+          <div aria-hidden="true" style="position:absolute;top:56px;left:0;right:0;height:340px;overflow:hidden;pointer-events:none;z-index:0">
+            <div style="position:absolute;top:-420px;left:50%;width:1100px;height:840px;margin-left:-660px;border-radius:9999px;background:radial-gradient(closest-side, rgba(236,94,42,0.30), rgba(236,94,42,0) 72%);filter:blur(70px)"></div>
+            <div style="position:absolute;top:-420px;left:50%;width:1100px;height:840px;margin-left:-440px;border-radius:9999px;background:radial-gradient(closest-side, rgba(50,169,255,0.26), rgba(50,169,255,0) 72%);filter:blur(70px)"></div>
+          </div>
+
+          <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 0 8px;text-align:center">
+            <div style="position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:6px">
+              <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">
+                <img src="assets/sellsuki-full.svg" alt="Sellsuki" style="position:relative;height:38px;width:auto;display:block"></img>
+              </sc-if>
+              <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">
+                <img src="assets/sellsuki-full-dark.svg" alt="Sellsuki" style="position:relative;height:38px;width:auto;display:block"></img>
+              </sc-if>
+            </div>
             <button onClick="{{ goLatest }}" style="display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 6px 0 14px;background:var(--card);border:1px solid var(--border);border-radius:9999px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="border-color:var(--primary)">
               <span>ใหม่ · ssk-search, text editor, sidebar submenu</span>
               <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:var(--primary-soft);color:var(--primary-fg-soft)">→</span>
@@ -1239,6 +1276,7 @@ class Component extends DCLogic {
     page:"overview", theme:"light", track:"Product", role:"UXUI", version:"2.0",
     navLoading:true, feedState:"ready", compLoading:false, compQuery:"", cat:"ทั้งหมด",
     foundationTab:"color", detailId:"ssk-button", previewState:"ready", codeVersion:"2.0",
+    collapsedZones:{},
     menuOpen:null, narrow: typeof window!=="undefined" && window.innerWidth < 1060,
     paletteOpen:false, paletteQuery:"", checkInput:"", checkPhase:"idle", checkProgress:0,
     checkInvalid:false, toast:null,
@@ -1248,7 +1286,7 @@ class Component extends DCLogic {
   componentDidMount(){
     this._t = setTimeout(()=>this.setState({navLoading:false}), 900);
     this._key = (e)=>{
-      if(e.key==="Escape") this.setState({paletteOpen:false, menuOpen:null});
+      if(e.key==="Escape") this.setState({paletteOpen:false, menuOpen:null, repoMenuOpen:false});
     };
     window.addEventListener("keydown", this._key);
     this._resize = ()=>{ const n = window.innerWidth < 1060; if(n !== this.state.narrow) this.setState({narrow:n, menuOpen:null}); };
@@ -1323,11 +1361,32 @@ class Component extends DCLogic {
     return "display:inline-flex;align-items:center;align-self:flex-start;flex:none;padding:3px 10px;border-radius:9999px;line-height:1.2;background:"+m[0]+";color:"+m[1]+";border:1px solid "+m[2]+";font-size:15px;font-weight:600;white-space:nowrap";
   }
 
+  navIcon(page){
+    const P = {
+      overview:["M3 10.5 12 3l9 7.5","M5 9.5V21h14V9.5"],
+      setup:["M12 3v11","m7.5 10.5 4.5 4.5 4.5-4.5","M4 20h16"],
+      principles:["M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z","M12 3h5.5A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 0-2.5-2.5H12"],
+      process:["M5 4v10a3 3 0 0 0 3 3h11","m15 13 4 4-4 4"],
+      foundations:["m12 3 8 4.5-8 4.5L4 7.5z","m4 12 8 4.5 8-4.5","m4 16.5 8 4.5 8-4.5"],
+      brand:["m12 3 2.6 5.8 6.4.7-4.8 4.3 1.3 6.2L12 17l-5.5 3 1.3-6.2L3 9.5l6.4-.7z"],
+      assets:["M4 5h16v14H4z","m4 16 4.5-4.5L13 16l3-3 4 4","M8.5 9.5h.01"],
+      skills:["m13 3-2 7h5l-4 11 1-7H8z"],
+      "design-system":["m12 3 8 4.5v9L12 21l-8-4.5v-9z","M12 12l8-4.5M12 12v9M12 12 4 7.5"],
+      components:["M4 4h7v7H4z","M13 4h7v7h-7z","M4 13h7v7H4z","M13 13h7v7h-7z"],
+      storybook:["M4 5h16v11H4z","M9.5 9v4l4-2z","M8 20h8"],
+      patterns:["M4 4h16v5H4z","M4 12h7v8H4z","M13 12h7v8h-7z"],
+      "design-check":["M20 6 9.5 16.5 4 11","M20 12v6a2 2 0 0 1-2 2H6"],
+      resources:["M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 1 0-5.7-5.7L11.5 6.7","M13.5 10.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 1 0 5.7 5.7l1.3-1.3"]
+    }[page] || ["M5 12h14"];
+    return React.createElement("svg", {width:16, height:16, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:1.8, strokeLinecap:"round", strokeLinejoin:"round"},
+      P.map((d,i)=>React.createElement("path", {key:i, d})));
+  }
+
   buildZones(){
     const P = this.state.page;
     const soon = ["principles","process","design-system","patterns","resources"];
     const mk = (label, page, badgeIn) => { const badge = badgeIn || (soon.includes(page) ? "soon" : ""); return ({
-      label, badge: badge||"", go: ()=>this.go(page),
+      label, badge: badge||"", go: ()=>this.go(page), icon:this.navIcon(page),
       badgeStyle: badge ? this.badge("muted") : "display:none",
       style:"display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 10px;border:none;border-radius:6px;font-size:16px;font-family:inherit;cursor:pointer;transition:all 150ms;"+
         ((P===page || (page==="components" && P==="detail")) ? "background:var(--primary-soft);color:var(--primary-fg-soft);font-weight:700" : "background:transparent;color:var(--foreground)")
@@ -1356,8 +1415,16 @@ class Component extends DCLogic {
         styleHover:"background:"+t.bg
       }));
       const isGrad = true;
+      const collapsed = (this.state.collapsedZones||{})[z.title] === true;
       return Object.assign({}, z, {
         items, hasNote:!!z.note,
+        open: !collapsed,
+        toggle: ()=>this.setState(st=>{
+          const c = Object.assign({}, st.collapsedZones||{});
+          c[z.title] = !c[z.title];
+          return {collapsedZones:c};
+        }),
+        caretStyle:"font-size:15px;color:var(--muted-fg);transition:transform 150ms;transform:rotate("+(collapsed?"-90deg":"0deg")+")",
         plainTitle: isGrad ? "" : z.title,
         gradTitle: isGrad ? gradEl(z.title) : null,
         titleStyle:"align-self:flex-start;font-size:15px;font-weight:700;letter-spacing:0.2px;color:"+(zoneColor[z.title] || "var(--muted-fg)")
@@ -1490,6 +1557,16 @@ class Component extends DCLogic {
       sidebarStyle: s.page==="overview"
         ? "display:none"
         : "position:sticky;top:56px;width:248px;flex:none;height:calc(100vh - 56px);overflow-y:auto;background:var(--card);border-right:1px solid var(--border);padding:16px 12px 40px",
+      repoMenuOpen: !!s.repoMenuOpen,
+      toggleRepoMenu:()=>this.setState(st=>({repoMenuOpen:!st.repoMenuOpen, menuOpen:null})),
+      closeRepoMenu:()=>this.setState({repoMenuOpen:false}),
+      repoBtnStyle:"display:flex;align-items:center;gap:7px;height:32px;padding:0 8px 0 10px;background:"+(s.repoMenuOpen?"var(--muted)":"var(--card)")+";border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer",
+      repoCaretStyle:"font-size:15px;color:var(--muted-fg);transition:transform 150ms;transform:rotate("+(s.repoMenuOpen?"180deg":"0deg")+")",
+      repoLinks:[
+        {label:"sellsuki.design", host:"github.com/BearyCenter/sellsuki.design", url:"https://github.com/BearyCenter/sellsuki.design", badge:"this page", tone:"brand"},
+        {label:"sellsuki-components", host:"gitlab.sellsuki.com/sellsuki/share/sellsuki-components", url:"https://gitlab.sellsuki.com/sellsuki/share/sellsuki-components", badge:"original", tone:"info"}
+      ].map(r=>Object.assign({}, r, {badgeStyle:this.badge(r.tone)})),
+      isDark: s.theme==="dark", isLight: s.theme!=="dark",
       goHome:()=>this.go("overview"),
       goLatest:()=>this.go("design-system"),
       recCards:[
