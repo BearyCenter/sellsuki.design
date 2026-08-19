@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:'DB HeaventRounded';src:url('fonts/DBHeaventRounded-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DB HeaventRounded';src:url('fonts/DBHeaventRounded-Med.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'DB HeaventRounded';src:url('fonts/DBHeaventRounded-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'DB HeaventRounded';src:url('fonts/DBHeaventRounded-Black.woff2') format('woff2');font-weight:900;font-display:swap}
+:root{
+--sky-50:#f0f9ff;--sky-100:#d9f2ff;--sky-200:#bce8ff;--sky-500:#32a9ff;--sky-600:#1b8bf5;--sky-700:#1473e1;
+--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-800:#1f2937;
+--rose-50:#fff1f2;--rose-200:#fecdd3;--rose-400:#fb7185;--rose-600:#e11d48;
+--emerald-50:#ecfdf5;--emerald-200:#a7f3d0;--emerald-400:#34d399;--emerald-600:#059669;
+--amber-50:#fffbeb;--amber-200:#fde68a;--amber-400:#fbbf24;--amber-600:#d97706;
+--orange-50:#fff7ed;--orange-100:#ffedd5;--orange-200:#fed7aa;--orange-600:#ea580c;
+--background:var(--gray-50);--card:#ffffff;--muted:var(--gray-100);--muted-fg:var(--gray-500);
+--foreground:var(--gray-800);--border:var(--gray-200);--border-soft:var(--gray-100);
+--primary:#ec5e2a;--primary-hover:#c54818;--primary-fg:#ffffff;--primary-soft:var(--orange-50);--primary-softer:var(--orange-100);--primary-fg-soft:var(--orange-600);
+--code-bg:var(--gray-50);--code-text:var(--gray-800);--elevation-sm:0px 1px 2px 0px rgba(0,0,0,0.05);--elevation-lg:0px 10px 24px -6px rgba(15,23,42,0.10);
+}
+[data-theme="dark"],:root:has([data-theme="dark"]){
+--background:#16181c;--card:#1f2227;--muted:#2a2e35;--muted-fg:#9aa3ae;--foreground:#e8eaed;--border:#333941;--border-soft:#282d34;
+--gray-50:#2a2e35;--gray-100:#2f343c;--gray-200:#333941;--gray-300:#3d444d;--gray-400:#6b7480;--gray-500:#9aa3ae;--gray-600:#c3cad2;--gray-800:#e8eaed;
+--primary:#f2733f;--primary-hover:#f68c5f;--primary-fg:#16181c;--primary-soft:#33231b;--primary-softer:#3f2a1f;--primary-fg-soft:#fca66f;
+--sky-50:#182b3a;--sky-200:#2c4a63;--sky-500:#4fb5ff;--sky-700:#8fd0ff;
+--emerald-50:#152e26;--emerald-200:#245144;--emerald-400:#34d399;--emerald-600:#4ade9f;
+--amber-50:#33290f;--amber-200:#5a4718;--amber-400:#fbbf24;--amber-600:#f5c04b;
+--rose-50:#361a20;--rose-200:#5c2a34;--rose-400:#fb7185;--rose-600:#fb8296;
+--orange-50:#33231b;--orange-100:#3f2a1f;--orange-200:#5a3a26;--orange-600:#fca66f;
+color-scheme:dark;--code-bg:#12141a;--code-text:#d4d4dc;--elevation-sm:0px 1px 3px 0px rgba(0,0,0,0.5);--elevation-lg:0px 10px 24px -6px rgba(0,0,0,0.6);
+}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:'Noto Sans Thai','DB HeaventRounded',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0}
+a{color:var(--primary);text-decoration:none}
+a:hover{color:var(--primary-hover);text-decoration:underline}
+@keyframes sskspin{to{transform:rotate(360deg)}}
+@keyframes sskpulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes sskin{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div data-theme="{{ theme }}" data-product="patona" style="min-height:100vh;background:var(--background);color:var(--foreground);font-family:'Noto Sans Thai','DB HeaventRounded',system-ui,sans-serif">
+
+  <div style="position:sticky;top:0;z-index:40;height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--card);border-bottom:1px solid var(--border)">
+    <button onClick="{{ goHome }}" title="กลับหน้าแรก" style="display:flex;align-items:center;gap:10px;flex:none;height:36px;padding:0 6px;background:transparent;border:none;border-radius:6px;cursor:pointer" style-hover="background:var(--muted)">
+      <img src="assets/sellsuki-icon.svg" alt="Sellsuki" style="width:26px;height:26px;display:block"></img>
+    </button>
+
+    <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:2px;flex:none;margin-left:6px">
+        <sc-for list="{{ navMenus }}" as="m" hint-placeholder-count="4">
+          <div style="position:relative">
+            <button onClick="{{ m.toggle }}" style="{{ m.btnStyle }}">
+              <span>{{ m.title }}</span>
+              <span style="{{ m.caretStyle }}">▾</span>
+            </button>
+            <sc-if value="{{ m.open }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;top:42px;left:0;z-index:60;min-width:268px;max-height:calc(100vh - 76px);overflow-y:auto;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--elevation-lg);display:flex;flex-direction:column;gap:2px;animation:sskin 120ms ease-out">
+                <sc-for list="{{ m.items }}" as="it" hint-placeholder-count="4">
+                  <button onClick="{{ it.go }}" style="{{ it.style }}" style-hover="background:var(--muted)">
+                    <span style="flex:1;min-width:0;text-align:left">
+                      <span style="display:block;font-size:16px;font-weight:600">{{ it.label }}</span>
+                      <span style="display:block;font-size:15px;color:var(--muted-fg);line-height:1.3">{{ it.desc }}</span>
+                    </span>
+                    <span style="{{ it.badgeStyle }}">{{ it.badge }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <button onClick="{{ openPalette }}" style="flex:0 1 340px;min-width:44px;height:36px;display:flex;align-items:center;gap:8px;padding:0 12px;overflow:hidden;background:var(--background);border:1px solid var(--border);border-radius:6px;color:var(--muted-fg);font-size:15px;cursor:pointer;text-align:left" style-hover="border-color:var(--primary)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ค้นหา component, token, หน้า…</span>
+    </button>
+
+    <div style="flex:1 1 auto;min-width:8px"></div>
+
+    <a href="https://gitlab.sellsuki.com/sellsuki/share/sellsuki-components-upgrade" target="_blank" rel="noreferrer" style="display:flex;align-items:center;gap:7px;flex:none;height:32px;padding:0 10px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;text-decoration:none" style-hover="background:var(--muted);text-decoration:none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+      <span>0.27.1-beta.1</span>
+    </a>
+
+    <button onClick="{{ toggleTheme }}" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--muted-fg);cursor:pointer" style-hover="background:var(--muted)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+    </button>
+  </div>
+
+  <sc-if value="{{ menuAnyOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeMenus }}" style="position:fixed;inset:0;z-index:34"></div>
+  </sc-if>
+
+  <div style="display:flex;align-items:flex-start">
+
+    <nav style="{{ sidebarStyle }}">
+      <sc-if value="{{ navLoading }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px;padding:8px">
+          <div style="height:14px;width:60%;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+          <div style="height:30px;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+          <div style="height:30px;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+          <div style="height:30px;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+          <div style="height:14px;width:45%;margin-top:12px;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+          <div style="height:30px;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+          <div style="height:30px;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ navReady }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <sc-for list="{{ zones }}" as="z" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <div style="display:flex;flex-direction:column;gap:2px;padding:0 10px 6px">
+                <span style="{{ z.titleStyle }}">{{ z.plainTitle }}{{ z.gradTitle }}</span>
+                <sc-if value="{{ z.hasNote }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size:15px;color:var(--gray-400);line-height:1.3">{{ z.note }}</span>
+                </sc-if>
+              </div>
+              <sc-for list="{{ z.items }}" as="it" hint-placeholder-count="3">
+                <button onClick="{{ it.go }}" style="{{ it.style }}" style-hover="{{ it.styleHover }}">
+                  <span style="flex:1;text-align:left">{{ it.label }}</span>
+                  <span style="{{ it.badgeStyle }}">{{ it.badge }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-for>
+          <div style="margin-top:8px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--background)">
+            <div style="font-size:15px;color:var(--muted-fg)">Track ปัจจุบัน</div>
+            <div style="font-size:16px;font-weight:700;margin-top:2px">{{ track }}</div>
+            <div style="font-size:15px;color:var(--muted-fg);margin-top:6px;line-height:1.35">{{ trackNote }}</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:10px;padding:3px;background:var(--card);border:1px solid var(--border);border-radius:9999px">
+              <button onClick="{{ setTrackProduct }}" style="{{ trackProductStyle }}">Product</button>
+              <button onClick="{{ setTrackProject }}" style="{{ trackProjectStyle }}">Project</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </nav>
+
+    <main style="flex:1;min-width:0;padding:24px 24px 80px">
+
+      <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+        <div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 0 8px;text-align:center">
+            <img src="assets/sellsuki-full.svg" alt="Sellsuki" style="height:38px;width:auto;display:block;margin-bottom:6px"></img>
+            <button onClick="{{ goLatest }}" style="display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 6px 0 14px;background:var(--card);border:1px solid var(--border);border-radius:9999px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="border-color:var(--primary)">
+              <span>ใหม่ · ssk-search, text editor, sidebar submenu</span>
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:var(--primary-soft);color:var(--primary-fg-soft)">→</span>
+            </button>
+            <h1 style="font-size:30px;line-height:1.25;max-width:24ch;text-wrap:pretty">แหล่งเดียวของ design system, asset และ process ของ Sellsuki</h1>
+            <p style="font-size:16px;color:var(--muted-fg);max-width:62ch;text-wrap:pretty">เสิร์ฟทั้งทีม Product และ Project — กลุ่ม Components ใช้ได้เฉพาะงานที่ขึ้นด้วย Sellsuki DS</p>
+            <div style="display:flex;gap:10px;margin-top:4px">
+              <button onClick="{{ goFoundations }}" style="height:40px;padding:0 18px;background:var(--primary);color:var(--primary-fg);border:1px solid var(--primary);border-radius:6px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="background:var(--primary-hover)" style-active="transform:scale(0.98)">เริ่มที่ Tokens</button>
+              <button onClick="{{ goProcess }}" style="height:40px;padding:0 18px;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:6px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">ดู Process</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+              <span style="font-size:20px;font-weight:700">แนะนำสำหรับทีม Product</span>
+              <span style="font-size:15px;color:var(--muted-fg)">อัปเดตล่าสุด {{ versionLabel }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+              <sc-for list="{{ recCards }}" as="c" hint-placeholder-count="6">
+                <button onClick="{{ c.go }}" style="{{ c.style }}" style-hover="border-color:var(--primary);box-shadow:var(--elevation-sm)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                    <span style="font-size:15px;font-weight:600;color:var(--muted-fg)">{{ c.zone }}</span>
+                    <span style="{{ c.tagStyle }}">{{ c.tag }}</span>
+                  </div>
+                  <div style="font-size:18px;font-weight:700;text-align:left">{{ c.title }}</div>
+                  <p style="flex:1;margin:0;font-size:16px;color:var(--muted-fg);text-align:left;line-height:1.45;text-wrap:pretty">{{ c.desc }}</p>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px;border-top:1px solid var(--border-soft);width:100%">
+                    <span style="font-size:15px;color:var(--muted-fg)">{{ c.meta }}</span>
+                    <span style="font-size:15px;font-weight:600;color:var(--primary)">{{ c.cta }} →</span>
+                  </div>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+              <div>
+                <div style="font-size:20px;font-weight:700">เข้าตามลักษณะงาน</div>
+                <div style="font-size:15px;color:var(--muted-fg)">{{ trackNote }}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex:none;padding:3px;background:var(--card);border:1px solid var(--border);border-radius:9999px">
+                <button onClick="{{ setTrackProduct }}" style="{{ trackProductStyle }}">Product</button>
+                <button onClick="{{ setTrackProject }}" style="{{ trackProjectStyle }}">Project</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+              <sc-for list="{{ entryCards }}" as="c" hint-placeholder-count="3">
+                <button onClick="{{ c.go }}" style="{{ c.style }}" style-hover="border-color:var(--primary)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                    <span style="font-size:18px;font-weight:500">{{ c.title }}</span>
+                    <span style="{{ c.tagStyle }}">{{ c.tag }}</span>
+                  </div>
+                  <p style="margin:0;font-size:16px;color:var(--muted-fg);text-align:left;line-height:1.4">{{ c.desc }}</p>
+                  <span style="font-size:15px;font-weight:600;color:var(--primary)">{{ c.cta }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)">
+                <span style="font-size:18px;font-weight:500">What's new</span>
+                <div style="display:flex;gap:8px">
+                  <button onClick="{{ reloadFeed }}" style="height:30px;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;cursor:pointer" style-hover="background:var(--muted)">โหลดใหม่</button>
+                  <button onClick="{{ cycleFeedState }}" style="height:30px;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--muted-fg);font-size:15px;cursor:pointer" style-hover="background:var(--muted)">จำลอง state</button>
+                </div>
+              </div>
+              <div style="padding:8px 20px 16px">
+                <sc-if value="{{ feedLoading }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:14px;padding:12px 0">
+                    <div style="height:16px;width:70%;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+                    <div style="height:16px;width:55%;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+                    <div style="height:16px;width:62%;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ feedEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:32px 0;text-align:center;color:var(--muted-fg)">
+                    <div style="font-size:18px;color:var(--foreground)">ยังไม่มีอัปเดต</div>
+                    <div style="font-size:15px;margin-top:4px">changelog จะขึ้นเมื่อมีการ release token หรือ component</div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ feedError }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin:12px 0;padding:12px 16px;background:var(--rose-50);border:1px solid var(--rose-200);border-radius:8px;display:flex;align-items:center;gap:12px">
+                    <span style="width:8px;height:8px;border-radius:9999px;background:var(--rose-600)"></span>
+                    <div style="flex:1">
+                      <div style="font-size:16px;color:var(--rose-600);font-weight:500">โหลด changelog ไม่สำเร็จ</div>
+                      <div style="font-size:15px;color:var(--muted-fg)">ลองอีกครั้ง หรือดูที่ Resources</div>
+                    </div>
+                    <button onClick="{{ reloadFeed }}" style="height:32px;padding:0 12px;background:var(--card);border:1px solid var(--rose-200);color:var(--rose-600);border-radius:6px;font-size:15px;font-weight:600;cursor:pointer">ลองใหม่</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ feedReady }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;flex-direction:column">
+                    <sc-for list="{{ feed }}" as="f" hint-placeholder-count="4">
+                      <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border-soft)">
+                        <span style="{{ f.tagStyle }}">{{ f.kind }}</span>
+                        <div style="flex:1;min-width:0">
+                          <div style="font-size:16px">{{ f.title }}</div>
+                          <div style="font-size:15px;color:var(--muted-fg)">{{ f.meta }}</div>
+                        </div>
+                        <span style="font-size:15px;color:var(--muted-fg);white-space:nowrap">{{ f.date }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                  <span style="font-size:18px;font-weight:500">เข้าตาม role</span>
+                  <select value="{{ role }}" onChange="{{ onRole }}" style="height:32px;padding:0 8px;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:6px;font-size:15px;font-family:inherit">
+                    <option value="PO">PO</option>
+                    <option value="UXUI">UXUI</option>
+                    <option value="DEV">DEV</option>
+                  </select>
+                </div>
+                <p style="font-size:16px;color:var(--muted-fg);margin-top:6px;line-height:1.4">{{ roleNote }}</p>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+                  <sc-for list="{{ roleLinks }}" as="l" hint-placeholder-count="3">
+                    <button onClick="{{ l.go }}" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--background);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-family:inherit;cursor:pointer;text-align:left" style-hover="border-color:var(--primary)">
+                      <span style="flex:1">{{ l.label }}</span>
+                      <span style="color:var(--muted-fg)">→</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+                <div style="font-size:18px;font-weight:500">ใหม่ใน 0.27.1-beta.1</div>
+                <p style="font-size:15px;color:var(--muted-fg);margin-top:4px">component ที่เพิ่มเข้ามาในรอบนี้</p>
+                <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+                  <sc-for list="{{ flags }}" as="fl" hint-placeholder-count="3">
+                    <div style="display:flex;align-items:flex-start;gap:8px">
+                      <span style="margin-top:9px;width:6px;height:6px;flex:none;border-radius:9999px;background:var(--amber-600)"></span>
+                      <div>
+                        <div style="font-size:15px;font-weight:600">{{ fl.name }}</div>
+                        <div style="font-size:15px;color:var(--muted-fg)">{{ fl.fallback }}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isFoundations }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1120px;display:flex;flex-direction:column;gap:24px">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+            <div>
+              <div style="font-size:15px;color:var(--muted-fg)">Foundations · ใช้ได้ทุกงาน</div>
+              <h1 style="font-size:24px">Tokens</h1>
+              <p style="font-size:16px;color:var(--muted-fg);max-width:60ch">source of truth ของ token และ craft ที่ทั้ง Product และ Project ใช้ร่วมกัน</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex:none">
+              <span style="padding:4px 12px;border-radius:9999px;background:var(--emerald-50);color:var(--emerald-600);border:1px solid var(--emerald-200);font-size:15px;font-weight:600">stable</span>
+              <div style="display:flex;align-items:center;gap:6px;padding:3px;background:var(--card);border:1px solid var(--border);border-radius:6px">
+                <span style="padding:0 4px;font-size:15px;color:var(--muted-fg)">DS</span>
+                <button onClick="{{ setV1 }}" style="{{ v1Style }}">1.0</button>
+                <button onClick="{{ setV2 }}" style="{{ v2Style }}">2.0</button>
+                <button onClick="{{ setV3 }}" disabled="{{ true }}" title="3.0 ยัง preview — ยังเลือกไม่ได้" style="{{ v3Style }}">3.0</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:0">
+            <sc-for list="{{ foundationTabs }}" as="t" hint-placeholder-count="7">
+              <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ isColorTab }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
+                <sc-for list="{{ swatches }}" as="s" hint-placeholder-count="10">
+                  <button onClick="{{ s.copy }}" style="display:flex;flex-direction:column;gap:8px;padding:0;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;font-family:inherit" style-hover="border-color:var(--primary)">
+                    <span style="{{ s.chip }}"></span>
+                    <span style="display:flex;flex-direction:column;padding:0 12px 12px">
+                      <span style="font-size:15px;font-weight:600;color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.name }}</span>
+                      <span style="font-size:15px;color:var(--muted-fg)">{{ s.value }}</span>
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isTypeTab }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px">
+              <div style="font-size:15px;color:var(--muted-fg)">9 role token จาก src/contexts/theme/default.ts — ผูกกับ Noto Sans Thai (--ssk-font-family-thai)</div>
+              <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--border-soft);padding-bottom:14px"><span style="width:190px;flex:none;font-size:15px;color:var(--muted-fg)">--ssk-type-display · 700 36/1.25</span><span style="font-size:36px;font-weight:700;line-height:1.25">ออเดอร์ทั้งหมด</span></div>
+              <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--border-soft);padding-bottom:14px"><span style="width:190px;flex:none;font-size:15px;color:var(--muted-fg)">--ssk-type-heading · 700 28/1.3</span><span style="font-size:28px;font-weight:700;line-height:1.3">Shipments ล่าสุด</span></div>
+              <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--border-soft);padding-bottom:14px"><span style="width:190px;flex:none;font-size:15px;color:var(--muted-fg)">--ssk-type-title · 600 24/1.35</span><span style="font-size:24px;font-weight:600;line-height:1.35">สร้างออเดอร์</span></div>
+              <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--border-soft);padding-bottom:14px"><span style="width:190px;flex:none;font-size:15px;color:var(--muted-fg)">--ssk-type-subtitle · 600 20/1.4</span><span style="font-size:20px;font-weight:600;line-height:1.4">รายละเอียดลูกค้า</span></div>
+              <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--border-soft);padding-bottom:14px"><span style="width:190px;flex:none;font-size:15px;color:var(--muted-fg)">--ssk-type-body-lg · 400 18/1.55</span><span style="font-size:18px;line-height:1.55">ข้อความ body ขนาดใหญ่</span></div>
+              <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--border-soft);padding-bottom:14px"><span style="width:190px;flex:none;font-size:15px;color:var(--muted-fg)">--ssk-type-body · 400 16/1.55</span><span style="font-size:16px;line-height:1.55">ข้อความ body มาตรฐานของทั้งระบบ</span></div>
+              <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--border-soft);padding-bottom:14px"><span style="width:190px;flex:none;font-size:15px;color:var(--muted-fg)">--ssk-type-body-sm · 400 14/1.5</span><span style="font-size:14px;line-height:1.5">ข้อความ body ขนาดเล็ก</span></div>
+              <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--border-soft);padding-bottom:14px"><span style="width:190px;flex:none;font-size:15px;color:var(--muted-fg)">--ssk-type-label · 500 14/1.4</span><span style="font-size:14px;font-weight:500;line-height:1.4">ชื่อลูกค้า</span></div>
+              <div style="display:flex;align-items:baseline;gap:20px"><span style="width:190px;flex:none;font-size:15px;color:var(--muted-fg)">--ssk-type-caption · 400 12/1.4</span><span style="font-size:12px;line-height:1.4">เบอร์โทร 10 หลัก ไม่มีขีดคั่น</span></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isTableTab }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div style="display:grid;grid-template-columns:1.2fr 0.8fr 1.4fr 120px;padding:12px 20px;background:var(--muted);border-bottom:1px solid var(--border);font-size:15px;font-weight:600;color:var(--muted-fg)">
+                <span>Token</span><span>Value</span><span>ใช้กับ</span><span></span>
+              </div>
+              <sc-if value="{{ tokensEmpty }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:48px;text-align:center;color:var(--muted-fg)">
+                  <div style="font-size:18px;color:var(--foreground)">ยังไม่มี token ใน category นี้</div>
+                  <div style="font-size:15px;margin-top:4px">motion และ grid กำลังรอ spec รอบหน้า</div>
+                </div>
+              </sc-if>
+              <sc-for list="{{ tokenRows }}" as="r" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:1.2fr 0.8fr 1.4fr 120px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border-soft)">
+                  <span style="{{ r.nameStyle }}">{{ r.name }}</span>
+                  <span style="font-size:16px;color:var(--muted-fg)">{{ r.value }}</span>
+                  <span style="display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted-fg)">{{ r.use }}<span style="{{ r.badgeStyle }}">{{ r.badge }}</span></span>
+                  <button onClick="{{ r.copy }}" style="{{ r.copyStyle }}">คัดลอก</button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isComponents }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1180px;display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+            <div>
+              <div style="font-size:15px;color:var(--muted-fg)">Components · เฉพาะงานที่ขึ้นด้วย Sellsuki DS</div>
+              <h1 style="font-size:24px">Component library</h1>
+              <p style="font-size:16px;color:var(--muted-fg)">{{ componentCountLabel }}</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex:none;padding:3px;background:var(--card);border:1px solid var(--border);border-radius:6px">
+              <span style="padding:0 4px;font-size:15px;color:var(--muted-fg)">DS</span>
+              <button onClick="{{ setV1 }}" style="{{ v1Style }}">1.0</button>
+              <button onClick="{{ setV2 }}" style="{{ v2Style }}">2.0</button>
+              <button onClick="{{ setV3 }}" disabled="{{ true }}" title="3.0 ยัง preview — ยังเลือกไม่ได้" style="{{ v3Style }}">3.0</button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;min-width:280px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted-fg)" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input value="{{ compQuery }}" onChange="{{ onCompQuery }}" placeholder="ค้นหา component หรือ ID…" style="flex:1;border:none;outline:none;background:transparent;color:var(--foreground);font-size:15px;font-family:inherit"></input>
+            </div>
+            <sc-for list="{{ catChips }}" as="c" hint-placeholder-count="7">
+              <button onClick="{{ c.go }}" style="{{ c.style }}">{{ c.label }}</button>
+            </sc-for>
+            <div style="flex:1"></div>
+            <button onClick="{{ reloadComponents }}" style="height:38px;padding:0 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">โหลดใหม่</button>
+          </div>
+
+          <sc-if value="{{ compLoading }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+              <sc-for list="{{ skeletons }}" as="s" hint-placeholder-count="6">
+                <div style="height:150px;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px">
+                  <div style="height:18px;width:55%;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+                  <div style="height:14px;width:80%;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+                  <div style="height:14px;width:40%;border-radius:6px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ compEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:64px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:12px">
+              <div style="font-size:20px;font-weight:500">ไม่พบ component ที่ตรงกับ filter</div>
+              <p style="font-size:16px;color:var(--muted-fg);margin-top:6px">ปรับ filter หรือล้างคำค้นหาแล้วลองอีกครั้ง</p>
+              <button onClick="{{ clearFilters }}" style="margin-top:16px;height:40px;padding:0 18px;background:var(--primary);color:var(--primary-fg);border:none;border-radius:6px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer">ล้าง filter</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ compReady }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+              <sc-for list="{{ componentList }}" as="c" hint-placeholder-count="9">
+                <button onClick="{{ c.go }}" style="{{ c.cardStyle }}">
+                  <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                    <span style="font-size:18px;font-weight:500;color:var(--foreground)">{{ c.name }}</span>
+                    <span style="{{ c.statusStyle }}">{{ c.status }}</span>
+                  </span>
+                  <span style="font-size:16px;color:var(--muted-fg)">{{ c.id }}</span>
+                  <span style="font-size:16px;color:var(--muted-fg);text-align:left;line-height:1.4">{{ c.desc }}</span>
+                  <span style="display:flex;align-items:center;gap:8px;margin-top:auto;min-width:0;overflow:hidden">
+                    <span style="{{ c.dsStyle }}">{{ c.category }}</span>
+                    <span style="flex:1;min-width:0;font-size:15px;color:var(--muted-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left">{{ c.file }}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1120px;display:flex;flex-direction:column;gap:28px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button onClick="{{ backToComponents }}" style="align-self:flex-start;background:none;border:none;padding:0;color:var(--muted-fg);font-size:15px;font-family:inherit;cursor:pointer" style-hover="color:var(--primary)">← Component library</button>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <h1 style="font-size:24px">{{ detail.name }}</h1>
+              <span style="{{ detail.statusStyle }}">{{ detail.status }}</span>
+              <span style="{{ detail.dsStyle }}">{{ detail.category }}</span>
+            </div>
+            <div style="font-size:16px;color:var(--muted-fg)">{{ detail.id }}</div>
+            <p style="font-size:16px;max-width:70ch;margin-top:4px">{{ detail.desc }}</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+              <div style="font-size:18px;font-weight:500">When to use</div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+                <sc-for list="{{ detail.whenToUse }}" as="w" hint-placeholder-count="3">
+                  <div style="display:flex;gap:8px;align-items:flex-start;font-size:16px;color:var(--muted-fg)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-600)" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:5px"><path d="M20 6 9 17l-5-5"></path></svg><span>{{ w }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+              <div style="font-size:18px;font-weight:500">Anatomy</div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+                <sc-for list="{{ detail.anatomy }}" as="a" hint-placeholder-count="4">
+                  <div style="display:flex;gap:10px;align-items:center;font-size:16px">
+                    <span style="width:22px;height:22px;flex:none;border-radius:9999px;background:var(--primary-soft);color:var(--primary-fg-soft);display:flex;align-items:center;justify-content:center;font-weight:700">{{ a.n }}</span>
+                    <span style="color:var(--muted-fg)">{{ a.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="font-size:20px;font-weight:500">States gallery</h2>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="font-size:15px;color:var(--muted-fg)">live preview</span>
+                <button onClick="{{ reloadPreview }}" style="height:32px;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">โหลด preview ใหม่</button>
+              </div>
+            </div>
+            <sc-if value="{{ previewLoading }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+                <sc-for list="{{ skeletons }}" as="s" hint-placeholder-count="6">
+                  <div style="height:140px;border:1px solid var(--border);border-radius:12px;background:var(--muted);animation:sskpulse 1s linear infinite"></div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ previewError }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:24px;background:var(--rose-50);border:1px solid var(--rose-200);border-radius:12px;display:flex;align-items:center;gap:16px">
+                <div style="flex:1">
+                  <div style="font-size:18px;color:var(--rose-600)">live preview โหลดไม่สำเร็จ</div>
+                  <div style="font-size:15px;color:var(--muted-fg)">bundle ของ {{ detail.id }} ยังไม่ถูก publish ในเวอร์ชันนี้</div>
+                </div>
+                <button onClick="{{ reloadPreview }}" style="height:36px;padding:0 14px;background:var(--card);border:1px solid var(--rose-200);color:var(--rose-600);border-radius:6px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer">ลองใหม่</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ previewReady }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+                <sc-for list="{{ states }}" as="st" hint-placeholder-count="6">
+                  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--border-soft)">
+                      <span style="font-size:15px;font-weight:600">{{ st.name }}</span>
+                      <span style="{{ st.dotStyle }}"></span>
+                    </div>
+                    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:26px 16px;background:var(--background)">
+                      <span style="{{ st.demoStyle }}">{{ st.demoLabel }}</span>
+                    </div>
+                    <div style="padding:10px 16px;font-size:15px;color:var(--muted-fg);border-top:1px solid var(--border-soft)">{{ st.note }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+              <div style="font-size:18px;font-weight:500">Variants &amp; props</div>
+              <sc-if value="{{ detail.noProps }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:10px;font-size:16px;color:var(--muted-fg);line-height:1.45">component นี้ไม่มี @property นอกจาก theme context — อ่าน slot และ event ได้ที่ {{ detail.file }}</div>
+              </sc-if>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+                <sc-for list="{{ detail.props }}" as="p" hint-placeholder-count="4">
+                  <div style="display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--border-soft);padding-bottom:8px">
+                    <span style="min-width:110px;font-size:16px;color:var(--primary-fg-soft)">{{ p.name }}</span>
+                    <span style="flex:1;font-size:16px;color:var(--muted-fg)">{{ p.values }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+              <div style="font-size:18px;font-weight:500">Accessibility</div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+                <sc-for list="{{ detail.a11y }}" as="a" hint-placeholder-count="4">
+                  <div style="display:flex;gap:8px;font-size:16px;color:var(--muted-fg)"><span style="color:var(--primary)">•</span><span>{{ a }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+            <div style="display:flex;align-items:center;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border)">
+              <button onClick="{{ setCodeDs2 }}" style="{{ codeDs2Style }}">markup</button>
+              <button onClick="{{ setCodeDs1 }}" style="{{ codeDs1Style }}">import</button>
+              <div style="flex:1"></div>
+              <button onClick="{{ copyCode }}" style="height:32px;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">คัดลอกโค้ด</button>
+            </div>
+            <pre style="margin:0;padding:20px;background:var(--code-bg);color:var(--code-text);font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;line-height:1.6;overflow-x:auto">{{ codeSample }}</pre>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span style="font-size:18px;font-weight:500">Tokens used</span>
+                <button onClick="{{ goFoundations }}" style="background:none;border:none;padding:0;color:var(--primary);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer">ดูใน Tokens →</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+                <sc-for list="{{ detail.tokens }}" as="t" hint-placeholder-count="5">
+                  <button onClick="{{ goFoundations }}" style="padding:4px 10px;background:var(--background);border:1px solid var(--border);border-radius:9999px;color:var(--foreground);font-size:16px;cursor:pointer" style-hover="border-color:var(--primary)">{{ t }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+              <div style="font-size:18px;font-weight:500">Source &amp; package</div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:16px"><span style="color:var(--muted-fg)">Layer</span><span style="{{ detail.dsStyle }}">{{ detail.category }}</span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:16px"><span style="color:var(--muted-fg)">Source</span><span>{{ detail.file }}</span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:16px"><span style="color:var(--muted-fg)">Package</span><span>0.27.1-beta.1</span></div>
+                <button onClick="{{ goDesignCheck }}" style="margin-top:8px;height:38px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">ส่งเข้า Design check</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isStorybook }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1180px;display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
+            <div>
+              <div style="font-size:15px;color:var(--muted-fg)">Components · เฉพาะงานที่ขึ้นด้วย Sellsuki DS</div>
+              <h1 style="font-size:24px">Storybook</h1>
+              <p style="font-size:16px;color:var(--muted-fg)">preview จริงราย component พร้อมปรับ props ได้ — variant, size, state</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="padding:2px 10px;border-radius:9999px;background:var(--muted);color:var(--muted-fg);border:1px solid var(--border);font-size:15px;font-weight:600">v0.27.1-beta.1</span>
+              <span style="padding:2px 10px;border-radius:9999px;background:var(--emerald-50);color:var(--emerald-600);border:1px solid var(--emerald-200);font-size:15px;font-weight:600">อ่านจาก repo แล้ว</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:16px;align-items:start">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;min-width:0">
+              <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-size:15px;font-weight:600;color:var(--muted-fg)">Components</div>
+              <div style="display:flex;flex-direction:column;padding:8px">
+                <sc-for list="{{ sbList }}" as="c" hint-placeholder-count="8">
+                  <button onClick="{{ c.go }}" style="{{ c.style }}">
+                    <span style="flex:1;text-align:left">{{ c.name }}</span>
+                    <span style="font-size:15px;color:var(--muted-fg)">{{ c.short }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)">
+                  <span style="font-size:18px;font-weight:500">{{ sbCurrent.name }}</span>
+                  <span style="font-size:15px;color:var(--muted-fg)">{{ sbCurrent.id }}</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:center;min-height:180px;padding:32px;background:var(--background)">
+                  <sc-if value="{{ sbIsInput }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;gap:6px;width:min(320px,100%)">
+                      <label style="font-size:15px;color:var(--muted-fg)">ชื่อลูกค้า</label>
+                      <div style="{{ sbInputStyle }}">{{ sbInputText }}</div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ sbIsBadge }}" hint-placeholder-val="{{ false }}">
+                    <span style="{{ sbBadgeStyle }}">{{ sbStateLabel }}</span>
+                  </sc-if>
+                  <sc-if value="{{ sbIsButton }}" hint-placeholder-val="{{ true }}">
+                    <button style="{{ sbButtonStyle }}">{{ sbButtonLabel }}</button>
+                  </sc-if>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:20px;padding:14px 16px;border-top:1px solid var(--border)">
+                  <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+                    <span style="font-size:15px;color:var(--muted-fg)">variant</span>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;min-width:0">
+                      <sc-for list="{{ sbVariants }}" as="v" hint-placeholder-count="4">
+                        <button onClick="{{ v.go }}" style="{{ v.style }}">{{ v.label }}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <span style="font-size:15px;color:var(--muted-fg)">size</span>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;min-width:0">
+                      <sc-for list="{{ sbSizes }}" as="v" hint-placeholder-count="3">
+                        <button onClick="{{ v.go }}" style="{{ v.style }}">{{ v.label }}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <span style="font-size:15px;color:var(--muted-fg)">state</span>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <sc-for list="{{ sbStates }}" as="v" hint-placeholder-count="6">
+                        <button onClick="{{ v.go }}" style="{{ v.style }}">{{ v.label }}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+                <div style="display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border)">
+                  <span style="font-size:15px;font-weight:600;color:var(--muted-fg)">usage</span>
+                  <div style="flex:1"></div>
+                  <button onClick="{{ copyCode }}" style="height:30px;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">คัดลอกโค้ด</button>
+                </div>
+                <pre style="margin:0;padding:16px;background:var(--code-bg);color:var(--code-text);font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;line-height:1.6;overflow-x:auto">{{ sbCode }}</pre>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px">
+                <div style="font-size:18px;font-weight:500">Package</div>
+                <div style="display:grid;grid-template-columns:minmax(120px,150px) 1fr;gap:8px 16px;font-size:15px">
+                  <span style="color:var(--muted-fg)">name</span><span>@sellsuki-org/sellsuki-components</span>
+                  <span style="color:var(--muted-fg)">version</span><span>0.27.1-beta.1</span>
+                  <span style="color:var(--muted-fg)">tech</span><span>Lit 3 web components · TypeScript · Vite</span>
+                  <span style="color:var(--muted-fg)">tags</span><span>88 custom element (@customElement)</span>
+                  <span style="color:var(--muted-fg)">typeface</span><span>Noto Sans Thai — base-16, 9 role token</span>
+                  <span style="color:var(--muted-fg)">docs</span><span>Storybook 7 (web-components) · <span>npm run storybook</span> → :6006</span>
+                  <span style="color:var(--muted-fg)">entry</span><span>dist/sellsuki-components.js · dist/style.css</span>
+                  <span style="color:var(--muted-fg)">CLI</span><span>ssk · claude-templates/</span>
+                </div>
+              </div>
+              <div style="padding:14px 16px;background:var(--primary-soft);border:1px solid var(--orange-200);border-radius:12px;font-size:15px;color:var(--primary-fg-soft);line-height:1.45">tag, props และ union ทั้งหมดอ่านจาก sellsuki-components-upgrade (src/main.ts · src/types/theme.ts · src/contexts/theme/default.ts) ที่เวอร์ชัน 0.27.1-beta.1 — ส่วน preview ยังวาดด้วย CSS ของหน้านี้ ไม่ได้ mount custom element จริง</div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDesignCheck }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1120px;display:flex;flex-direction:column;gap:24px">
+          <div>
+            <div style="font-size:15px;color:var(--muted-fg)">Components · เฉพาะงานที่ขึ้นด้วย Sellsuki DS</div>
+            <h1 style="font-size:24px">Design check</h1>
+            <p style="font-size:16px;color:var(--muted-fg);max-width:65ch">linter สำหรับ design — รันก่อน handoff (Process · Stage 5) เพื่อเช็คว่า screen ผ่านมาตรฐานครบทุกข้อ</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px">
+              <div style="font-size:18px;font-weight:500">Submit</div>
+              <label style="font-size:15px;color:var(--muted-fg)">วาง screen / flow หรือใส่ Pattern / Component ID</label>
+              <textarea value="{{ checkInput }}" onChange="{{ onCheckInput }}" placeholder="เช่น ssk-table หรือวาง URL ของ flow…" style="{{ checkInputStyle }}"></textarea>
+              <sc-if value="{{ checkInvalid }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:8px;font-size:15px;color:var(--rose-600)">
+                  <span style="width:6px;height:6px;border-radius:9999px;background:var(--rose-600)"></span>
+                  <span>ต้องมีอย่างน้อย 3 ตัวอักษร — ใส่ Component ID หรือ URL ของ flow</span>
+                </div>
+              </sc-if>
+              <div style="display:flex;gap:10px">
+                <button onClick="{{ runCheck }}" style="{{ runButtonStyle }}">{{ runButtonLabel }}</button>
+                <button onClick="{{ resetCheck }}" style="height:40px;padding:0 16px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">ล้าง</button>
+              </div>
+              <div style="height:6px;border-radius:9999px;background:var(--muted);overflow:hidden">
+                <div style="{{ progressStyle }}"></div>
+              </div>
+              <div style="font-size:15px;color:var(--muted-fg)">{{ checkStatusLabel }}</div>
+            </div>
+
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)">
+                <span style="font-size:18px;font-weight:500">Checklist report</span>
+                <span style="{{ reportBadgeStyle }}">{{ reportBadge }}</span>
+              </div>
+              <sc-if value="{{ checkIdle }}" hint-placeholder-val="{{ true }}">
+                <div style="padding:56px 24px;text-align:center;color:var(--muted-fg)">
+                  <div style="font-size:18px;color:var(--foreground)">ยังไม่ได้ submit</div>
+                  <div style="font-size:15px;margin-top:4px">ใส่ screen หรือ Component ID ทางซ้ายแล้วกด Run check</div>
+                </div>
+              </sc-if>
+              <div style="padding:8px 20px 20px">
+                <sc-for list="{{ checkRules }}" as="r" hint-placeholder-count="0">
+                  <div style="{{ r.rowStyle }}">
+                    <span style="{{ r.iconStyle }}"></span>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:16px">{{ r.name }}</div>
+                      <div style="font-size:16px;color:var(--muted-fg);line-height:1.35">{{ r.detail }}</div>
+                    </div>
+                    <span style="{{ r.badgeStyle }}">{{ r.result }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSetup }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:960px;display:flex;flex-direction:column;gap:28px">
+          <div>
+            <div style="font-size:15px;color:var(--muted-fg)">Get started</div>
+            <h1 style="font-size:24px">Set up</h1>
+            <p style="font-size:16px;color:var(--muted-fg);max-width:68ch">ที่อยู่ repo, สิ่งที่ต้อง copy และลำดับการติดตั้งจนใช้ component ตัวแรกได้</p>
+          </div>
+
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+            <div style="padding:14px 20px;border-bottom:1px solid var(--border);font-size:18px;font-weight:500">Repository</div>
+            <div style="padding:16px 20px;display:grid;grid-template-columns:minmax(110px,140px) minmax(0,1fr);gap:10px 16px;font-size:16px">
+              <span style="color:var(--muted-fg)">host</span><span>gitlab.sellsuki.com (internal — ต้องอยู่ใน VPN)</span>
+              <span style="color:var(--muted-fg)">path</span><span>sellsuki/share/sellsuki-components</span>
+              <span style="color:var(--muted-fg)">package</span><span>@sellsuki-org/sellsuki-components</span>
+              <span style="color:var(--muted-fg)">version</span><span>0.27.1-beta.1</span>
+              <span style="color:var(--muted-fg)">tech</span><span>Lit 3 · TypeScript · Vite · Storybook 7</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:18px;font-weight:500">ถ้าคุณเป็น UXUI</div>
+              <p style="font-size:16px;color:var(--muted-fg);line-height:1.5">ไม่ต้อง clone ก็ได้ — ดู component ที่มีจริงใน Storybook แล้วออกแบบด้วย token จากหน้า Tokens; ต้อง clone เมื่อจะแก้ token หรือ docs</p>
+              <div style="font-size:15px;color:var(--muted-fg)">ข้าม step 2 ไปที่ step 5 ได้เลย</div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:18px;font-weight:500">ถ้าคุณเป็น DEV</div>
+              <p style="font-size:16px;color:var(--muted-fg);line-height:1.5">ทำ step 1 → 4 ให้ครบก่อนเขียนหน้าจอแรก ห้าม copy CSS ของ component ออกมาแก้เอง ให้ override ผ่าน token เท่านั้น</p>
+              <div style="font-size:15px;color:var(--muted-fg)">ทำตามลำดับทั้งหมด</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)">
+                <span style="width:24px;height:24px;flex:none;border-radius:9999px;background:var(--primary-soft);color:var(--primary-fg-soft);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">1</span>
+                <span style="flex:1;font-size:18px;font-weight:500">Clone repo</span>
+                <button onClick="{{ copyClone }}" style="{{ copyBtn }}">คัดลอก</button>
+              </div>
+              <pre style="margin:0;padding:16px 20px;background:var(--code-bg);color:var(--code-text);font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;line-height:1.6;overflow-x:auto">git clone git@gitlab.sellsuki.com:sellsuki/share/sellsuki-components.git
+cd sellsuki-components
+npm install</pre>
+            </div>
+
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)">
+                <span style="width:24px;height:24px;flex:none;border-radius:9999px;background:var(--primary-soft);color:var(--primary-fg-soft);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">2</span>
+                <span style="flex:1;font-size:18px;font-weight:500">ติดตั้งใน project ของคุณ</span>
+                <button onClick="{{ copyInstall }}" style="{{ copyBtn }}">คัดลอก</button>
+              </div>
+              <pre style="margin:0;padding:16px 20px;background:var(--code-bg);color:var(--code-text);font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;line-height:1.6;overflow-x:auto">npm i @sellsuki-org/sellsuki-components@0.27.1-beta.1</pre>
+              <div style="padding:12px 20px;border-top:1px solid var(--border-soft);font-size:15px;color:var(--muted-fg);line-height:1.45">ยังต้องยืนยันว่า package อยู่ registry ตัวไหน — ถ้ายังไม่ publish ให้ติดตั้งจาก git โดยตรง: <span style="color:var(--foreground)">npm i git+ssh://git@gitlab.sellsuki.com/sellsuki/share/sellsuki-components.git#v0.27.1-beta.1</span></div>
+            </div>
+
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)">
+                <span style="width:24px;height:24px;flex:none;border-radius:9999px;background:var(--primary-soft);color:var(--primary-fg-soft);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">3</span>
+                <span style="flex:1;font-size:18px;font-weight:500">Import ครั้งเดียวที่ entry ของ app</span>
+                <button onClick="{{ copyImport }}" style="{{ copyBtn }}">คัดลอก</button>
+              </div>
+              <pre style="margin:0;padding:16px 20px;background:var(--code-bg);color:var(--code-text);font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;line-height:1.6;overflow-x:auto">import "@sellsuki-org/sellsuki-components";
+import "@sellsuki-org/sellsuki-components/style.css";</pre>
+              <div style="padding:12px 20px;border-top:1px solid var(--border-soft);font-size:15px;color:var(--muted-fg);line-height:1.45">บรรทัดแรก register custom element ทั้งหมด บรรทัดที่สองคือ token และ font — ขาดบรรทัดใดบรรทัดหนึ่ง component จะไม่ขึ้นหรือขึ้นแบบไม่มีสไตล์</div>
+            </div>
+
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)">
+                <span style="width:24px;height:24px;flex:none;border-radius:9999px;background:var(--primary-soft);color:var(--primary-fg-soft);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">4</span>
+                <span style="flex:1;font-size:18px;font-weight:500">ครอบ provider แล้วใช้ component ตัวแรก</span>
+                <button onClick="{{ copyUsage }}" style="{{ copyBtn }}">คัดลอก</button>
+              </div>
+              <pre style="margin:0;padding:16px 20px;background:var(--code-bg);color:var(--code-text);font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;line-height:1.6;overflow-x:auto">{{ setupUsageCode }}</pre>
+              <div style="padding:12px 20px;border-top:1px solid var(--border-soft);font-size:15px;color:var(--muted-fg);line-height:1.45">component อ่าน theme จาก context — ถ้าไม่ครอบ ssk-theme-provider สีและ typography จะกลับไปเป็นค่า default ของ browser</div>
+            </div>
+
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)">
+                <span style="width:24px;height:24px;flex:none;border-radius:9999px;background:var(--primary-soft);color:var(--primary-fg-soft);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">5</span>
+                <span style="flex:1;font-size:18px;font-weight:500">เปิด Storybook ดูของจริง</span>
+                <button onClick="{{ copyStorybook }}" style="{{ copyBtn }}">คัดลอก</button>
+              </div>
+              <pre style="margin:0;padding:16px 20px;background:var(--code-bg);color:var(--code-text);font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;line-height:1.6;overflow-x:auto">npm run storybook   # → http://localhost:6006</pre>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+              <div style="font-size:18px;font-weight:500">path ที่ต้องรู้ใน repo</div>
+              <div style="display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:10px 16px;margin-top:12px;font-size:16px">
+                <span style="color:var(--muted-fg)">src/elements/</span><span>primitive — button, badge, input, text</span>
+                <span style="color:var(--muted-fg)">src/components/</span><span>ประกอบแล้ว — table, modal, sidebar</span>
+                <span style="color:var(--muted-fg)">src/contexts/theme/default.ts</span><span>token ทั้งชุด (แก้สีหรือ type ที่นี่)</span>
+                <span style="color:var(--muted-fg)">src/types/theme.ts</span><span>union ของ props ทุกตัว</span>
+                <span style="color:var(--muted-fg)">src/main.ts</span><span>รายการ export — tag ที่ไม่อยู่ที่นี่คือใช้ไม่ได้</span>
+                <span style="color:var(--muted-fg)">claude-templates/</span><span>template ให้ agent scaffold component</span>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+                <div style="font-size:18px;font-weight:500">เอกสารใน repo</div>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:16px;color:var(--muted-fg)">
+                  <div><span style="color:var(--foreground)">README.md</span> — ติดตั้งและ quick start</div>
+                  <div><span style="color:var(--foreground)">DESIGN.md</span> — เหตุผลเบื้องหลัง token และ API</div>
+                  <div><span style="color:var(--foreground)">MIGRATION.md</span> — ย้ายเวอร์ชัน</div>
+                  <div><span style="color:var(--foreground)">CHANGELOG.md</span> — ทุก release</div>
+                </div>
+              </div>
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+                <div style="font-size:18px;font-weight:500">จะเพิ่มของเข้า DS</div>
+                <p style="font-size:16px;color:var(--muted-fg);line-height:1.5;margin-top:8px">เปิด MR ที่ repo component เสมอ — หนึ่ง MR ถือทั้ง component, docs และ story; ผ่าน Design check ก่อนขอ review</p>
+                <button onClick="{{ goDesignCheck }}" style="margin-top:12px;height:36px;padding:0 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">ไปที่ Design check</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBrand }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1120px;display:flex;flex-direction:column;gap:24px">
+          <div>
+            <div style="font-size:15px;color:var(--muted-fg)">Foundations · ใช้ได้ทุกงาน</div>
+            <h1 style="font-size:24px">Brand</h1>
+            <p style="font-size:16px;color:var(--muted-fg);max-width:65ch">brand mark ของทุก product ในตระกูล พร้อมสี primary ที่ผูกกับแต่ละตัว — ห้าม retint gradient ของ mark</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:center;height:104px;background:var(--background);border-bottom:1px solid var(--border)"><img src="assets/sellsuki-full.svg" alt="Sellsuki" style="max-width:70%;max-height:56px"></img></div>
+              <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:18px;font-weight:500">Sellsuki</span><span style="width:16px;height:16px;border-radius:9999px;border:1px solid var(--border);background:#32a9ff"></span></div>
+                <div style="font-size:15px;color:var(--muted-fg)">E-commerce ops</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted-fg)"><span>#32a9ff</span><span>icon + full</span></div>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:center;height:104px;background:var(--background);border-bottom:1px solid var(--border)"><img src="assets/patona-full.svg" alt="Patona" style="max-width:70%;max-height:56px"></img></div>
+              <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:18px;font-weight:500">Patona</span><span style="width:16px;height:16px;border-radius:9999px;border:1px solid var(--border);background:#ec5e2a"></span></div>
+                <div style="font-size:15px;color:var(--muted-fg)">Time / staff config</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted-fg)"><span>#ec5e2a</span><span>icon + full</span></div>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:center;height:104px;background:var(--background);border-bottom:1px solid var(--border)"><img src="assets/sellsukipay-full.svg" alt="SellsukiPay" style="max-width:70%;max-height:56px"></img></div>
+              <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:18px;font-weight:500">SellsukiPay</span><span style="width:16px;height:16px;border-radius:9999px;border:1px solid var(--border);background:#32a9ff"></span></div>
+                <div style="font-size:15px;color:var(--muted-fg)">Payments</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted-fg)"><span>#32a9ff</span><span>icon + full</span></div>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:center;height:104px;background:var(--background);border-bottom:1px solid var(--border)"><img src="assets/akita-icon.svg" alt="Akita" style="max-height:44px"></img></div>
+              <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:18px;font-weight:500">Akita</span><span style="width:16px;height:16px;border-radius:9999px;border:1px solid var(--border);background:#1769e2"></span></div>
+                <div style="font-size:15px;color:var(--muted-fg)">Internal</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted-fg)"><span>#1769e2</span><span>icon</span></div>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:center;height:104px;background:var(--background);border-bottom:1px solid var(--border)"><img src="assets/shipmunk-icon.svg" alt="Shipmunk" style="max-height:44px"></img></div>
+              <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:18px;font-weight:500">Shipmunk</span><span style="width:16px;height:16px;border-radius:9999px;border:1px solid var(--border);background:#32a9ff"></span></div>
+                <div style="font-size:15px;color:var(--muted-fg)">Shipping integration</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted-fg)"><span>#32a9ff</span><span>icon + name</span></div>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:center;height:104px;background:var(--background);border-bottom:1px solid var(--border)"><img src="assets/oc2plus-icon.svg" alt="OC2 Plus" style="max-height:44px"></img></div>
+              <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:18px;font-weight:500">OC2 Plus</span><span style="width:16px;height:16px;border-radius:9999px;border:1px solid var(--border);background:#32a9ff"></span></div>
+                <div style="font-size:15px;color:var(--muted-fg)">OC2 platform</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted-fg)"><span>#32a9ff</span><span>icon</span></div>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:center;height:104px;background:var(--background);border-bottom:1px solid var(--border)"><img src="assets/sellsuki-favicon.svg" alt="Favicon" style="max-height:40px"></img></div>
+              <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:18px;font-weight:500">Favicon</span><span style="width:16px;height:16px;border-radius:9999px;border:1px solid var(--border);background:#32a9ff"></span></div>
+                <div style="font-size:15px;color:var(--muted-fg)">ทุก product</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted-fg)"><span>#32a9ff</span><span>favicon</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:18px;font-weight:500">Theming rule</div>
+            <div style="font-size:16px;color:var(--muted-fg);line-height:1.5">เปลี่ยน product ด้วย <span style="color:var(--foreground)">data-product="patona"</span> บน shell root — สลับแค่ <span style="color:var(--foreground)">--primary</span> กับ <span style="color:var(--foreground)">--sidebar-accent-*</span> ส่วน <span style="color:var(--foreground)">--background</span> และ <span style="color:var(--foreground)">--card</span> ไม่ re-theme ข้าม product</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isAssets }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1120px;display:flex;flex-direction:column;gap:24px">
+          <div>
+            <div style="font-size:15px;color:var(--muted-fg)">Foundations · ใช้ได้ทุกงาน</div>
+            <h1 style="font-size:24px">Assets</h1>
+            <p style="font-size:16px;color:var(--muted-fg);max-width:65ch">ไฟล์พร้อมใช้ที่อยู่ในระบบตอนนี้ — font, brand mark, icon set และไฟล์ token</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div style="padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+                <span style="font-size:18px;font-weight:500">Fonts</span>
+                <span style="font-size:15px;color:var(--muted-fg)">woff2 · 4 ไฟล์</span>
+              </div>
+              <div style="padding:8px 20px 16px">
+                <sc-for list="{{ fontFiles }}" as="f" hint-placeholder-count="5">
+                  <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-soft)">
+                    <span style="{{ f.sample }}">ก ข A a 1</span>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:16px">{{ f.name }}</div>
+                      <div style="font-size:15px;color:var(--muted-fg)">{{ f.file }}</div>
+                    </div>
+                    <span style="{{ f.badge }}">{{ f.tag }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <span style="font-size:18px;font-weight:500">Brand marks</span>
+                  <button onClick="{{ goBrand }}" style="background:none;border:none;padding:0;color:var(--primary);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer">ดูทั้งหมด →</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+                  <img src="assets/sellsuki-icon.svg" alt="Sellsuki" title="Sellsuki" style="width:32px;height:32px"></img>
+                  <img src="assets/patona-icon.svg" alt="Patona" title="Patona" style="width:32px;height:32px"></img>
+                  <img src="assets/sellsukipay-icon.svg" alt="SellsukiPay" title="SellsukiPay" style="width:32px;height:32px"></img>
+                  <img src="assets/akita-icon.svg" alt="Akita" title="Akita" style="width:32px;height:32px"></img>
+                  <img src="assets/shipmunk-icon.svg" alt="Shipmunk" title="Shipmunk" style="width:32px;height:32px"></img>
+                  <img src="assets/oc2plus-icon.svg" alt="OC2 Plus" title="OC2 Plus" style="width:32px;height:32px"></img>
+                  <img src="assets/sellsuki-favicon.svg" alt="Favicon" title="Favicon" style="width:32px;height:32px"></img>
+                </div>
+                <div style="font-size:15px;color:var(--muted-fg)">7 product · icon + wordmark (ที่มี) · SVG ต้นฉบับจาก component จริง</div>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+                <div style="font-size:18px;font-weight:500">Icon set</div>
+                <div style="display:flex;gap:14px;color:var(--muted-fg)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M10 18h4"></path></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                </div>
+                <div style="font-size:15px;color:var(--muted-fg)">Lucide outline · stroke 2px · 16px ในปุ่ม, 20px ใน body — ห้าม emoji และ dingbat</div>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px">
+                <div style="font-size:18px;font-weight:500">Token file</div>
+                <div style="font-size:15px;color:var(--muted-fg)">colors_and_type.css · 200 custom properties</div>
+                <button onClick="{{ goFoundations }}" style="align-self:flex-start;height:34px;padding:0 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">เปิดใน Tokens</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSkills }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1000px;display:flex;flex-direction:column;gap:24px">
+          <div>
+            <div style="font-size:15px;color:var(--muted-fg)">Foundations · ใช้ได้ทุกงาน</div>
+            <h1 style="font-size:24px">Skills</h1>
+            <p style="font-size:16px;color:var(--muted-fg);max-width:65ch">skill ที่ทีมและ agent เรียกใช้ได้ตอนนี้ — แต่ละตัวผูกกับ stage ของ delivery standard</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ skills }}" as="k" hint-placeholder-count="4">
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <span style="font-size:18px;font-weight:500">{{ k.id }}</span>
+                  <span style="{{ k.stageStyle }}">{{ k.stage }}</span>
+                  <span style="{{ k.statusStyle }}">{{ k.status }}</span>
+                </div>
+                <div style="font-size:16px;color:var(--muted-fg);line-height:1.45">{{ k.desc }}</div>
+                <div style="font-size:15px;color:var(--muted-fg)">ใช้กับ: {{ k.track }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isStub }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:900px;display:flex;flex-direction:column;gap:24px">
+          <div>
+            <div style="font-size:15px;color:var(--muted-fg)">{{ stub.zone }}</div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <h1 style="font-size:24px">{{ stub.title }}</h1>
+              <span style="padding:2px 10px;border-radius:9999px;background:var(--amber-50);color:var(--amber-600);border:1px solid var(--amber-200);font-size:15px;font-weight:600">coming soon</span>
+            </div>
+            <p style="font-size:16px;color:var(--muted-fg);max-width:65ch;margin-top:6px">{{ stub.desc }}</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+            <sc-for list="{{ stub.sections }}" as="s" hint-placeholder-count="2">
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+                <div style="font-size:18px;font-weight:500">{{ s.title }}</div>
+                <p style="font-size:16px;color:var(--muted-fg);margin-top:6px;line-height:1.45">{{ s.body }}</p>
+              </div>
+            </sc-for>
+          </div>
+          <div style="padding:16px 20px;background:var(--primary-soft);border:1px solid var(--orange-200);border-radius:12px;font-size:15px;color:var(--primary-fg-soft)">ยังไม่ยืนยันเนื้อหา — โครงและลิงก์ nav ใช้ได้แล้ว รอปิด Stage 2 ก่อนลงรายละเอียด</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBlocked }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:640px;margin:80px auto;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:48px">
+          <div style="font-size:20px;font-weight:500">กลุ่ม Components ปิดใน Project mode</div>
+          <p style="font-size:16px;color:var(--muted-fg);margin-top:8px">งาน Project ขึ้นด้วย stack ของลูกค้า ห้ามใช้ Sellsuki DS — สลับ track เป็น Product ถ้าต้องการเข้าถึง</p>
+          <button onClick="{{ setTrackProduct }}" style="margin-top:20px;height:40px;padding:0 18px;background:var(--primary);color:var(--primary-fg);border:none;border-radius:6px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer">สลับเป็น Product</button>
+        </div>
+      </sc-if>
+
+    </main>
+  </div>
+
+  <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closePalette }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,0.4);display:flex;align-items:flex-start;justify-content:center;padding-top:12vh">
+      <div onClick="{{ stop }}" style="width:min(640px,92vw);background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--elevation-lg);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted-fg)" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input autoFocus="{{ true }}" value="{{ paletteQuery }}" onChange="{{ onPaletteQuery }}" placeholder="ไปที่หน้า, component หรือ token…" style="flex:1;border:none;outline:none;background:transparent;color:var(--foreground);font-size:16px;font-family:inherit"></input>
+          <span style="padding:1px 6px;border:1px solid var(--border);border-radius:4px;font-size:15px;color:var(--muted-fg)">esc</span>
+        </div>
+        <div style="max-height:52vh;overflow-y:auto;padding:8px">
+          <sc-if value="{{ paletteEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:36px;text-align:center;color:var(--muted-fg)">
+              <div style="font-size:16px;color:var(--foreground)">ไม่พบผลลัพธ์สำหรับ "{{ paletteQuery }}"</div>
+              <div style="font-size:15px;margin-top:4px">ลองค้นด้วยชื่อ component เช่น table หรือ badge</div>
+            </div>
+          </sc-if>
+          <sc-for list="{{ paletteResults }}" as="r" hint-placeholder-count="5">
+            <button onClick="{{ r.go }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;background:transparent;border:none;border-radius:6px;color:var(--foreground);font-size:16px;font-family:inherit;cursor:pointer;text-align:left" style-hover="background:var(--muted)">
+              <span style="{{ r.kindStyle }}">{{ r.kind }}</span>
+              <span style="flex:1">{{ r.label }}</span>
+              <span style="font-size:15px;color:var(--muted-fg)">{{ r.hint }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="padding:10px 18px;border-top:1px solid var(--border);background:var(--background);font-size:15px;color:var(--muted-fg);display:flex;gap:16px">
+          <span>⌘K เปิด/ปิด</span><span>FLAG · DS 1.0 ยังไม่มี command palette</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toastVisible }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:70px;right:24px;z-index:70;animation:sskin 150ms ease-out">
+      <div style="{{ toastStyle }}">
+        <span style="{{ toastDotStyle }}"></span>
+        <span>{{ toastMessage }}</span>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+const CATS = ["ทั้งหมด","elements","components","contexts"];
+
+// อ่านจาก repo sellsuki-components-upgrade @ 0.27.1-beta.1
+// tag = @customElement(...) จริง · props = @property จริง · union จาก src/types/theme.ts
+const COMPONENTS = [
+  {id:"ssk-button", name:"Button", category:"elements", status:"stable", file:"src/elements/button/index.ts", desc:"ปุ่มหลัก — variant solid / outline / ghost / solid-light", props:[{name:"variant",values:"solid · outline · ghost · solid-light"},{name:"size",values:"3xs … 9xl (default md)"},{name:"themeColor",values:"ColorRole | ColorName (default primary)"},{name:"fontWeight",values:"thin … black (default normal)"},{name:"fontFamilyGroup",values:"sans · serif · mono · thai"}]},
+  {id:"ssk-badge", name:"Badge", category:"elements", status:"stable", file:"src/elements/badge/index.ts", desc:"badge สถานะ 3 variant — subtle สำหรับ status, solid สำหรับ label, outline สำหรับ category", props:[{name:"variant",values:"solid · outline · subtle"},{name:"themeColor",values:"success · warning · danger · info · dark · primary"},{name:"size",values:"3xs … 9xl (default md)"},{name:"rounded",values:"string"}]},
+  {id:"ssk-tag", name:"Tag", category:"elements", status:"stable", file:"src/elements/tag/index.ts", desc:"chip inline — variant เดียวกับ badge, default solid", props:[{name:"variant",values:"solid · outline · subtle (default solid)"},{name:"themeColor",values:"ColorRole | ColorName"},{name:"size",values:"3xs … 9xl"},{name:"hidden",values:"boolean"}]},
+  {id:"ssk-alert", name:"Alert", category:"elements", status:"stable", file:"src/elements/alert/index.ts", desc:"แถบสถานะ inline พร้อมไอคอน Heroicons outline", props:[{name:"type",values:"default · info · success · warning · error"},{name:"size",values:"3xs … 9xl"},{name:"width",values:"string (default auto)"},{name:"slots",values:"icon-slot · close-button-slot · ok-button-slot"}]},
+  {id:"ssk-input", name:"Input", category:"elements", status:"stable", file:"src/elements/input/generic-input.ts", desc:"ช่องกรอกข้อความ รองรับ 6 input type และ status", props:[{name:"type",values:"text · number · password · email · tel · url"},{name:"status",values:"error · success · undefined"},{name:"size",values:"3xs … 9xl (default md)"},{name:"disabled",values:"boolean"}]},
+  {id:"ssk-textarea", name:"Textarea", category:"elements", status:"stable", file:"src/elements/textarea/index.ts", desc:"ช่องข้อความหลายบรรทัด", props:[{name:"status",values:"error · success · undefined"},{name:"size",values:"3xs … 9xl"},{name:"disabled",values:"boolean"},{name:"value",values:"string"}]},
+  {id:"ssk-checkbox", name:"Checkbox", category:"elements", status:"stable", file:"src/elements/checkbox/index.ts", desc:"checkbox รองรับ indeterminate", props:[{name:"checked",values:"boolean"},{name:"indeterminate",values:"boolean"},{name:"disabled",values:"boolean"},{name:"size",values:"3xs … 9xl"}]},
+  {id:"ssk-toggle", name:"Toggle", category:"elements", status:"stable", file:"src/elements/toggle/index.ts", desc:"สวิตช์เปิด/ปิด", props:[{name:"checked",values:"boolean"},{name:"disabled",values:"boolean"},{name:"size",values:"3xs … 9xl"}]},
+  {id:"ssk-radio-group", name:"Radio group", category:"elements", status:"stable", file:"src/elements/radio/group.ts", desc:"กลุ่ม radio พร้อม keyboard support", props:[{name:"value",values:"string"},{name:"size",values:"3xs … 9xl"}]},
+  {id:"ssk-avatar", name:"Avatar", category:"elements", status:"stable", file:"src/elements/avatar/index.ts", desc:"รูปผู้ใช้ วงกลมหรือมุมโค้ง", props:[{name:"shape",values:"circle · rounded (default rounded)"},{name:"size",values:"3xs … 9xl"}]},
+  {id:"ssk-heading", name:"Heading", category:"elements", status:"stable", file:"src/elements/heading/index.ts", desc:"หัวข้อ h1–h5 ผูกกับ type token", props:[{name:"level",values:"1 · 2 · 3 · 4 · 5"},{name:"size",values:"3xs … 9xl"},{name:"fontFamilyGroup",values:"sans · serif · mono · thai"}]},
+  {id:"ssk-text", name:"Text", category:"elements", status:"stable", file:"src/elements/text/index.ts", desc:"ข้อความ body ผูกกับ --ssk-type-*", props:[{name:"size",values:"3xs … 9xl"},{name:"fontWeight",values:"thin … black"},{name:"fontFamilyGroup",values:"sans · serif · mono · thai"}]},
+  {id:"ssk-spinner", name:"Spinner", category:"elements", status:"stable", file:"src/elements/spinner/index.ts", desc:"ตัวหมุนรอโหลด (rotate เท่านั้น)", props:[{name:"size",values:"3xs … 9xl"},{name:"themeColor",values:"ColorRole | ColorName"}]},
+  {id:"ssk-logo", name:"Logo", category:"elements", status:"stable", file:"src/elements/logo/index.ts", desc:"brand mark พร้อม logoSize ผูก control-height", props:[{name:"logoSize",values:"default · sm · xs"},{name:"size",values:"3xs … 9xl"}]},
+  {id:"ssk-top-navbar", name:"Top navbar", category:"elements", status:"stable", file:"src/elements/top-navbar/index.ts", desc:"แถบบนของ shell", props:[{name:"size",values:"3xs … 9xl (default md)"},{name:"gap",values:"string (default md)"},{name:"padding",values:"Size"},{name:"fontFamilyGroup",values:"sans · serif · mono · thai"}]},
+  {id:"ssk-accordion", name:"Accordion", category:"elements", status:"stable", file:"src/elements/accordion/accordion.ts", desc:"กลุ่มรายการพับได้ พร้อม keyboard support", props:[{name:"mode",values:"single · multiple (default single)"},{name:"variant",values:"clean · bordered (default clean)"},{name:"align",values:"left · center · right"},{name:"size",values:"3xs … 9xl"}]},
+  {id:"ssk-code-block", name:"Code block", category:"elements", status:"stable", file:"src/elements/code-block/index.ts", desc:"บล็อกโค้ดพร้อม syntax token", props:[{name:"code",values:"string"},{name:"language",values:"string"},{name:"copyButton",values:"boolean"},{name:"variant",values:"solid · outline · subtle"},{name:"themeColor",values:"default background"}]},
+  {id:"ssk-table", name:"Table", category:"components", status:"stable", file:"src/components/table/index.ts", desc:"ตารางข้อมูลพื้นฐาน", props:[{name:"size",values:"3xs … 9xl (default md)"},{name:"min",values:"boolean"}]},
+  {id:"ssk-dynamic-table", name:"Dynamic table", category:"components", status:"stable", file:"src/components/dynamic-table/table.ts", desc:"ตาราง scroll สองแกน pin คอลัมน์นำได้ (locked columns)", props:[{name:"lockedColumns",values:"pin คอลัมน์นำ 1+ คอลัมน์"},{name:"expandable",values:"row ขยายได้ใน locked column"}]},
+  {id:"ssk-tabs", name:"Tabs", category:"components", status:"stable", file:"src/components/tabs/index.ts", desc:"สลับ view ในหน้าเดียว", props:[{name:"variant",values:"TabVariants (default inline)"},{name:"size",values:"3xs … 9xl"},{name:"min",values:"boolean"}]},
+  {id:"ssk-search", name:"Search", category:"components", status:"new", file:"src/components/search/index.ts", desc:"ช่องค้นหา canonical — magnifier นำ + ปุ่มล้าง + event ssk-search แบบ debounce", props:[{name:"value",values:"string"},{name:"disabled",values:"boolean"},{name:"size",values:"3xs … 9xl"},{name:"event",values:"ssk-search (debounced)"}]},
+  {id:"ssk-progress-bar", name:"Progress bar", category:"components", status:"stable", file:"src/components/progress-bar/index.ts", desc:"แถบความคืบหน้าพร้อมสถานะ", props:[{name:"value",values:"number (default 0)"},{name:"status",values:"in-progress · error · success"},{name:"size",values:"3xs … 9xl"}]},
+  {id:"ssk-pagination", name:"Pagination", category:"components", status:"stable", file:"src/components/pagination/index.ts", desc:"ตัวเปลี่ยนหน้า ปุ่มสูงตาม control-height", props:[{name:"size",values:"3xs … 9xl (default sm)"},{name:"min",values:"boolean"}]},
+  {id:"ssk-modal", name:"Modal", category:"components", status:"stable", file:"src/components/modal/index.ts", desc:"หน้าต่างซ้อน พร้อม role และ keyboard support", props:[{name:"show",values:"boolean (default false)"},{name:"width",values:"string"},{name:"hideCloseButton",values:"boolean"},{name:"hideDivider",values:"boolean (default true)"}]},
+  {id:"ssk-drawer", name:"Drawer", category:"components", status:"stable", file:"src/components/drawer/drawer.ts", desc:"แผงเลื่อนจากขอบจอ พร้อม ssk-drawer-header", props:[{name:"side",values:"left · right (default left)"},{name:"show",values:"boolean"},{name:"width",values:"string (default 480px)"},{name:"headerPadding / bodyPadding",values:"string (default 24px)"},{name:"hideDivider",values:"boolean"}]},
+  {id:"ssk-dropdown", name:"Dropdown", category:"components", status:"stable", file:"src/components/dropdown/dropdown.ts", desc:"เมนูเลือกค่า พร้อม option, button, preview", props:[{name:"status",values:"error · success · undefined"},{name:"multiSelect",values:"boolean"},{name:"search",values:"boolean"},{name:"optionsAnchor",values:"top · bottom · left · right (default bottom)"},{name:"optionsAlign / optionsWidth",values:"left·right / auto·fit"},{name:"maxOptionsHeight",values:"number (default 248)"},{name:"clearValue · allowUnselect · required",values:"boolean"}]},
+  {id:"ssk-toast", name:"Toast", category:"components", status:"stable", file:"src/components/toast/index.ts", desc:"แจ้งผลชั่วคราว auto-dismiss + hover-pause + event ssk-action", props:[{name:"type",values:"ToastType (default info)"},{name:"action",values:"action label + close label"}]},
+  {id:"ssk-tooltip", name:"Tooltip", category:"components", status:"stable", file:"src/components/tooltip/index.ts", desc:"คำอธิบายลอย", props:[{name:"placement",values:"Placement (default top)"},{name:"size",values:"3xs … 9xl"}]},
+  {id:"ssk-skeleton", name:"Skeleton", category:"components", status:"stable", file:"src/components/skeleton/index.ts", desc:"placeholder ระหว่างโหลด", props:[{name:"size",values:"3xs … 9xl (optional)"}]},
+  {id:"ssk-stepper", name:"Stepper", category:"components", status:"stable", file:"src/components/stepper/index.ts", desc:"ลำดับขั้นของ flow", props:[{name:"steps",values:"Step[]"},{name:"currentStep",values:"number (default 0)"},{name:"activeIndex",values:"number"},{name:"errorStep",values:"string (default error)"},{name:"percent",values:"number | undefined"}]},
+  {id:"ssk-timeline", name:"Timeline", category:"components", status:"stable", file:"src/components/timeline/index.ts", desc:"ไทม์ไลน์เหตุการณ์", props:[{name:"Items",values:"TimelineItem[]"},{name:"display",values:"vertical · horizontal (default vertical)"},{name:"hidden",values:"boolean"}]},
+  {id:"ssk-sidebar", name:"Sidebar", category:"components", status:"stable", file:"src/components/sidebar/sidebar.ts", desc:"nav ข้าง พร้อม group, item, header, list", props:[{name:"expanded",values:"boolean (default false)"},{name:"selectedItems",values:"string[]"},{name:"expandedGroups",values:"string[]"},{name:"width",values:"string (default 256px)"},{name:"size",values:"3xs … 9xl — คุม row min-height"}]},
+  {id:"ssk-sidebar-submenu", name:"Sidebar submenu", category:"components", status:"new", file:"src/components/sidebar/submenu.ts", desc:"nav สองระดับ — parent พับได้, flyout เมื่อ sidebar หุบ, keyboard ครบ", props:[{name:"expandedGroups",values:"round-trip ผ่าน expanded-groups-changed"},{name:"suffix",values:"slot สำหรับ badge/จำนวน"}]},
+  {id:"ssk-date-picker", name:"Date picker", category:"components", status:"stable", file:"src/components/date-picker/single-date.ts", desc:"เลือกวันเดียว (มี ssk-range-date-picker สำหรับช่วง)", props:[{name:"value",values:"Date | undefined"},{name:"format",values:"string (default dd/MM/yyyy)"},{name:"locale",values:"LocaleKey (default th)"},{name:"alignCalendar",values:"left · right"},{name:"widthCalendar",values:"string (default fit-content)"},{name:"error / helperText",values:"boolean / string"},{name:"showTime · rangeDate",values:"boolean"}]},
+  {id:"ssk-calendar", name:"Calendar", category:"components", status:"stable", file:"src/components/calendar/index.ts", desc:"ปฏิทินเต็ม พร้อม ssk-cell", props:[{name:"locale",values:"LocaleKey (default th)"},{name:"rangeDate",values:"boolean"},{name:"footerStyle",values:"between · middle · right"},{name:"showTime / timeFormat",values:"boolean / hms · hm · timeEvery30"},{name:"maxRange · minYear · maxYear",values:"number"},{name:"displayGoToday / displayOk",values:"boolean"}]},
+  {id:"ssk-text-editor", name:"Text editor", category:"components", status:"new", file:"src/components/text-editor/index.ts", desc:"rich text (tiptap) — toolbar, text color, link, character count, sanitized HTML", props:[{name:"readOnly",values:"boolean"},{name:"error",values:"state"},{name:"placeholder",values:"string"}]},
+  {id:"ssk-text-viewer", name:"Text viewer", category:"components", status:"new", file:"src/components/text-viewer/index.ts", desc:"แสดง HTML ที่ sanitize ด้วย DOMPurify whitelist", props:[{name:"value",values:"string (sanitized HTML)"},{name:"status",values:"TextViewerStatus (default ready)"},{name:"errorMessage",values:"string"}]},
+  {id:"ssk-image-cropper", name:"Image cropper", category:"components", status:"stable", file:"src/components/image-cropper/index.ts", desc:"ครอปรูปก่อนอัปโหลด", props:[{name:"src",values:"string"},{name:"maskSize",values:"number (default 200)"},{name:"maskPadding",values:"number (default 20)"},{name:"maxExportSize",values:"number"},{name:"fitToMask",values:"boolean"}]},
+  {id:"ssk-widget-grid", name:"Widget grid", category:"components", status:"stable", file:"src/components/widget-grid/index.ts", desc:"กริดวาง widget (matric, table, title, user-detail)", props:[{name:"draggable",values:"boolean (default true)"}]},
+  {id:"ssk-theme-provider", name:"Theme provider", category:"contexts", status:"stable", file:"src/contexts/theme/index.ts", desc:"ฉีด theme token ทั้งชุด รองรับ token-set สลับ typography", props:[{name:"theme",values:"Theme object"},{name:"token-set",values:"สลับชุด type (HeaventRounded ↔ Noto Sans Thai)"}]},
+  {id:"ssk-i18n-provider", name:"i18n provider", category:"contexts", status:"stable", file:"src/contexts/i18n/index.ts", desc:"บริบทภาษา พร้อม idb backend และ ssk-i18n-translate", props:[{name:"locale",values:"LocaleKey (th · en)"},{name:"backend",values:"idb (contexts/i18n/idb)"}]},
+  {id:"ssk-toast-provider", name:"Toast provider", category:"contexts", status:"stable", file:"src/contexts/toast/index.ts", desc:"คิว toast (มี in-memory backend)", props:[{name:"type",values:"ToastType"},{name:"backend",values:"in-memory (contexts/toast/in-memory)"}]}
+];
+
+const TOKENS = {
+  type:[
+    {name:"--ssk-type-display",value:"700 36px/1.25",use:"display"},
+    {name:"--ssk-type-heading",value:"700 28px/1.3",use:"heading"},
+    {name:"--ssk-type-title",value:"600 24px/1.35",use:"title"},
+    {name:"--ssk-type-subtitle",value:"600 20px/1.4",use:"subtitle"},
+    {name:"--ssk-type-body-lg",value:"400 18px/1.55",use:"body ขนาดใหญ่"},
+    {name:"--ssk-type-body",value:"400 16px/1.55",use:"body มาตรฐาน"},
+    {name:"--ssk-type-body-sm",value:"400 14px/1.5",use:"body ขนาดเล็ก"},
+    {name:"--ssk-type-label",value:"500 14px/1.4",use:"label"},
+    {name:"--ssk-type-caption",value:"400 12px/1.4",use:"caption"}
+  ],
+  "font-size":[
+    {name:"--ssk-font-size-xs",value:"12px",use:"caption"},
+    {name:"--ssk-font-size-sm",value:"14px",use:"label, body-sm"},
+    {name:"--ssk-font-size-md",value:"16px",use:"body (ค่า default)"},
+    {name:"--ssk-font-size-lg",value:"18px",use:"body-lg"},
+    {name:"--ssk-font-size-xl",value:"20px",use:"subtitle"},
+    {name:"--ssk-font-size-2xl",value:"24px",use:"title"},
+    {name:"--ssk-font-size-3xl",value:"30px",use:"heading รอง"},
+    {name:"--ssk-font-size-4xl",value:"36px",use:"display"},
+    {name:"--ssk-font-size-5xl",value:"48px",use:"display ใหญ่สุด"}
+  ],
+  control:[
+    {name:"--ssk-control-height-xs",value:"24px",use:"chip, ปุ่มเล็กสุด"},
+    {name:"--ssk-control-height-sm",value:"32px",use:"pagination, ปุ่มรอง"},
+    {name:"--ssk-control-height-md",value:"40px",use:"button, input (default)"},
+    {name:"--ssk-control-height-lg",value:"48px",use:"ปุ่มหลักในฟอร์มใหญ่"},
+    {name:"--ssk-control-height-xl",value:"56px",use:"control เต็มความสูง navbar"}
+  ],
+  font:[
+    {name:"--ssk-font-family-sans",value:"DB HeaventRounded, Roboto, sans-serif",use:"ชุดเดิม (0.2x)"},
+    {name:"--ssk-font-family-thai",value:"Noto Sans Thai, DB HeaventRounded, sans-serif",use:"DS 1.0 — ค่า default ปัจจุบัน"},
+    {name:"--ssk-font-family-mono",value:"DB HeaventRounded, Roboto Mono, monospace",use:"code"},
+    {name:"--ssk-font-family-serif",value:"DB HeaventRounded, Merriweather, serif",use:"ไม่ใช้ใน product"}
+  ],
+  weight:[
+    {name:"thin / extralight / light",value:"100 · 200 · 300",use:"ไม่ใช้ใน product"},
+    {name:"normal",value:"400",use:"body, caption"},
+    {name:"medium",value:"500",use:"label"},
+    {name:"semibold",value:"600",use:"title, subtitle, button"},
+    {name:"bold",value:"700",use:"display, heading"},
+    {name:"extrabold / black",value:"800 · 900",use:"สงวนไว้"}
+  ]
+};
+
+const SWATCHES = [
+  {name:"--primary",value:"#ec5e2a",bg:"#ec5e2a"},
+  {name:"--primary-hover",value:"#c54818",bg:"#c54818"},
+  {name:"--sky-500",value:"#32a9ff",bg:"#32a9ff"},
+  {name:"--emerald-600",value:"#059669",bg:"#059669"},
+  {name:"--amber-600",value:"#d97706",bg:"#d97706"},
+  {name:"--rose-600",value:"#e11d48",bg:"#e11d48"},
+  {name:"--gray-800",value:"#1f2937",bg:"#1f2937"},
+  {name:"--gray-500",value:"#6b7280",bg:"#6b7280"},
+  {name:"--gray-200",value:"#e5e7eb",bg:"#e5e7eb"},
+  {name:"--gray-50",value:"#f9fafb",bg:"#f9fafb"}
+];
+
+const STUBS = {
+  principles:{zone:"Get started",title:"Principles",desc:"หลักการที่ทุกงานออกแบบต้องผ่าน",sections:[{title:"Clarity over decoration",body:"ทุก element ต้องอธิบายหน้าที่ตัวเองได้ ถ้าลบแล้วไม่มีใครคิดถึง แปลว่าไม่ควรมีตั้งแต่แรก"},{title:"ครบ 6 states เสมอ",body:"default · loading · empty · error · success · disabled — ไม่มีข้อยกเว้นสำหรับ interactive element"}]},
+  process:{zone:"Get started",title:"Process",desc:"delivery standard 5 stage ตั้งแต่ research ถึง handoff",sections:[{title:"Stage 1–3",body:"Research → Prototype → Validate งาน L ต้อง run AI usability กับ 3 persona ก่อน finalize"},{title:"Stage 4–5",body:"Build → Handoff เข้า Stage 4 ได้เมื่อ spec = FINAL"}]},
+  "design-system":{zone:"Components · เฉพาะงานที่ขึ้นด้วย Sellsuki DS",title:"Design system hub",desc:"ภาพรวมเวอร์ชันและ release note ของ @sellsuki-org/sellsuki-components",sections:[{title:"Release ปัจจุบัน",body:"0.27.1-beta.1 — consolidated DS1 release candidate รวมทุกอย่างตั้งแต่ 0.26.0 และ text-editor + locked columns จาก 0.27.0"},{title:"Breaking",body:"code-compatible กับสาย 0.26.x (ไม่มี props/events ถูกลบ) แต่มีการเปลี่ยนด้านภาพหลายจุด — ต้อง re-test UI"}]},
+  patterns:{zone:"Components · เฉพาะงานที่ขึ้นด้วย Sellsuki DS",title:"Patterns",desc:"การประกอบ component เป็น flow ที่ใช้ซ้ำได้",sections:[{title:"List → detail",body:"ssk-dynamic-table + ssk-search + ssk-drawer"},{title:"Create flow",body:"ssk-input หลายขั้น + ssk-modal ยืนยัน + ssk-toast ผลลัพธ์"}]},
+  resources:{zone:"Resources",title:"Resources",desc:"ที่อยู่ของ source และ docs",sections:[{title:"Repo & storybook",body:"gitlab.sellsuki.com/sellsuki/share/sellsuki-components · npm run storybook → :6006 (storybook-static/ build ไว้แล้ว)"},{title:"Docs ใน repo",body:"README.md · DESIGN.md · MIGRATION.md · CHANGELOG.md"}]}
+};
+
+const RULES = [
+  {id:"states", name:"6-states coverage", pass:"ครบทั้ง 6 state", fail:"ขาด empty และ disabled"},
+  {id:"a11y", name:"Accessibility", pass:"contrast, focus ring, keyboard ผ่าน", fail:"ปุ่ม icon-only ไม่มี aria-label"},
+  {id:"token", name:"Token-only styling", pass:"ไม่พบค่า hardcode", fail:"พบ hex 3 จุดที่ไม่ได้มาจาก token"},
+  {id:"tags", name:"ใช้ tag ที่มีจริงใน package", pass:"ทุก element เป็น ssk-* ที่ export จาก main.ts", fail:"พบ 2 tag ที่ไม่มีใน 0.27.1-beta.1"},
+  {id:"handoff", name:"Handoff shippable", pass:"spec, token, code sample ครบ", fail:"ยังไม่ระบุ props ที่ override"}
+];
+
+class Component extends DCLogic {
+  state = {
+    page:"overview", theme:"light", track:"Product", role:"UXUI", version:"2.0",
+    navLoading:true, feedState:"ready", compLoading:false, compQuery:"", cat:"ทั้งหมด",
+    foundationTab:"color", detailId:"ssk-button", previewState:"ready", codeVersion:"2.0",
+    menuOpen:null, narrow: typeof window!=="undefined" && window.innerWidth < 1060,
+    paletteOpen:false, paletteQuery:"", checkInput:"", checkPhase:"idle", checkProgress:0,
+    checkInvalid:false, toast:null,
+    sbId:"ssk-button", sbVariant:"solid", sbSize:"md", sbState:"default"
+  };
+
+  componentDidMount(){
+    this._t = setTimeout(()=>this.setState({navLoading:false}), 900);
+    this._key = (e)=>{
+      if(e.key==="Escape") this.setState({paletteOpen:false, menuOpen:null});
+    };
+    window.addEventListener("keydown", this._key);
+    this._resize = ()=>{ const n = window.innerWidth < 1060; if(n !== this.state.narrow) this.setState({narrow:n, menuOpen:null}); };
+    window.addEventListener("resize", this._resize);
+  }
+  componentWillUnmount(){ clearTimeout(this._t); window.removeEventListener("keydown", this._key); window.removeEventListener("resize", this._resize); }
+
+  toast(msg, tone){ clearTimeout(this._toast); this.setState({toast:{msg,tone}}); this._toast = setTimeout(()=>this.setState({toast:null}), 2200); }
+
+  go(page, extra){ this.setState(Object.assign({page, paletteOpen:false, menuOpen:null}, extra||{})); }
+
+  buildMenus(){
+    const s = this.state;
+    const D = {
+      overview:"หน้าแรกและภาพรวมของระบบ", setup:"ที่อยู่ repo และลำดับการติดตั้ง",
+      principles:"หลักการที่ทุกงานต้องผ่าน", process:"delivery standard 5 stage",
+      foundations:"color, type, control, radius", brand:"brand mark ทุก product",
+      assets:"font, logo, icon set พร้อมใช้", skills:"skill ที่ทีมและ agent เรียกใช้",
+      "design-system":"เวอร์ชันและ release note", components:"ssk-* ทั้งหมดพร้อม props จริง",
+      storybook:"ลอง variant, size, state", patterns:"flow ที่ใช้ซ้ำได้",
+      "design-check":"6 gate ก่อน handoff", resources:"repo, storybook, docs"
+    };
+    const soon = ["principles","process","design-system","patterns","resources"];
+    const mk = (label, page) => ({
+      label, desc:D[page]||"", badge: soon.includes(page) ? "soon" : "",
+      badgeStyle: soon.includes(page) ? this.badge("muted") : "display:none",
+      go:()=>this.go(page),
+      style:"display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;background:"+(s.page===page?"var(--primary-soft)":"transparent")+";border:none;border-radius:8px;color:var(--foreground);font-family:inherit;cursor:pointer;transition:background 150ms"
+    });
+    const groups = [
+      {title:"Get started", items:[mk("Overview","overview"), mk("Set up","setup"), mk("Principles","principles"), mk("Process","process")]},
+      {title:"Foundations", items:[mk("Tokens","foundations"), mk("Brand","brand"), mk("Assets","assets"), mk("Skills","skills")]},
+      {title:"Components", items:[mk("Design system","design-system"), mk("Component library","components"), mk("Storybook","storybook"), mk("Patterns","patterns"), mk("Design check","design-check")]},
+      {title:"Resources", items:[mk("Links & docs","resources")]}
+    ].filter(g=>!(s.track==="Project" && g.title==="Components"));
+    const shown = s.narrow
+      ? [{title:"เมนู", items: groups.reduce((a,g)=>a.concat(g.items.map(it=>Object.assign({}, it, {desc:g.title+" · "+it.desc}))), [])}]
+      : groups;
+    return shown.map(g=>{
+      const open = s.menuOpen===g.title;
+      return Object.assign({}, g, {
+        open,
+        toggle:()=>this.setState(st=>({menuOpen: st.menuOpen===g.title ? null : g.title})),
+        btnStyle:"display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:"+(open?"var(--muted)":"transparent")+";border:none;border-radius:8px;color:var(--foreground);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;transition:background 150ms",
+        caretStyle:"font-size:15px;color:var(--muted-fg);transition:transform 150ms;transform:rotate("+(open?"180deg":"0deg")+")"
+      });
+    });
+  }
+
+  pill(active){
+    return "height:28px;padding:0 14px;border-radius:9999px;border:none;white-space:nowrap;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:all 150ms;"+
+      (active ? "background:var(--primary);color:var(--primary-fg)" : "background:transparent;color:var(--muted-fg)");
+  }
+  vBtn(active, disabled){
+    if(disabled) return "height:28px;padding:0 10px;border:none;border-radius:4px;white-space:nowrap;background:transparent;color:var(--gray-400);font-size:15px;font-weight:600;font-family:inherit;opacity:0.5;cursor:not-allowed";
+    return "height:28px;padding:0 10px;border:none;border-radius:4px;white-space:nowrap;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;"+
+      (active ? "background:var(--primary-soft);color:var(--primary-fg-soft)" : "background:transparent;color:var(--muted-fg)");
+  }
+  chip(active){
+    return "height:28px;padding:0 12px;border-radius:9999px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;"+
+      (active ? "background:var(--primary-soft);color:var(--primary-fg-soft);border:1px solid var(--orange-200)" : "background:var(--card);color:var(--muted-fg);border:1px solid var(--border)");
+  }
+  badge(tone){
+    const m = {
+      stable:["var(--emerald-50)","var(--emerald-600)","var(--emerald-200)"],
+      preview:["var(--amber-50)","var(--amber-600)","var(--amber-200)"],
+      deprecated:["var(--rose-50)","var(--rose-600)","var(--rose-200)"],
+      brand:["var(--primary-soft)","var(--primary-fg-soft)","var(--orange-200)"],
+      info:["var(--sky-50)","var(--sky-700)","var(--sky-200)"],
+      muted:["var(--muted)","var(--muted-fg)","var(--border)"]
+    }[tone] || ["var(--muted)","var(--muted-fg)","var(--border)"];
+    return "display:inline-flex;align-items:center;align-self:flex-start;flex:none;padding:3px 10px;border-radius:9999px;line-height:1.2;background:"+m[0]+";color:"+m[1]+";border:1px solid "+m[2]+";font-size:15px;font-weight:600;white-space:nowrap";
+  }
+
+  buildZones(){
+    const P = this.state.page;
+    const soon = ["principles","process","design-system","patterns","resources"];
+    const mk = (label, page, badgeIn) => { const badge = badgeIn || (soon.includes(page) ? "soon" : ""); return ({
+      label, badge: badge||"", go: ()=>this.go(page),
+      badgeStyle: badge ? this.badge("muted") : "display:none",
+      style:"display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 10px;border:none;border-radius:6px;font-size:16px;font-family:inherit;cursor:pointer;transition:all 150ms;"+
+        ((P===page || (page==="components" && P==="detail")) ? "background:var(--primary-soft);color:var(--primary-fg-soft);font-weight:700" : "background:transparent;color:var(--foreground)")
+    }); };
+    const zones = [
+      {title:"Get started", note:"", items:[mk("Overview","overview"), mk("Set up","setup"), mk("Principles","principles"), mk("Process","process")]},
+      {title:"Foundations", note:"", items:[mk("Tokens","foundations"), mk("Brand","brand"), mk("Assets","assets"), mk("Skills","skills")]},
+      {title:"Components", note:"", items:[mk("Design system","design-system"), mk("Component library","components"), mk("Storybook","storybook"), mk("Patterns","patterns"), mk("Design check","design-check")]},
+      {title:"Resources", note:"", items:[mk("Links & docs","resources")]}
+    ];
+    const filtered = this.state.track==="Project" ? zones.filter(z=>z.title!=="Components") : zones;
+    const zoneColor = {Foundations:"var(--primary-fg-soft)", Components:"var(--sky-500)"};
+    const gradEl = (label)=>React.createElement("span", {style:{
+      backgroundImage:"linear-gradient(90deg, var(--primary) 0%, var(--sky-500) 100%)",
+      WebkitBackgroundClip:"text", backgroundClip:"text", color:"transparent",
+      alignSelf:"flex-start", fontSize:"15px", fontWeight:700, letterSpacing:"0.2px"
+    }}, label);
+    const tone = {
+      Foundations:{fg:"var(--primary-fg-soft)", bg:"var(--primary-soft)"},
+      Components:{fg:"var(--sky-700)", bg:"var(--sky-50)"}
+    };
+    return filtered.map(z=>{
+      const t = tone[z.title] || {fg:"var(--primary-fg-soft)", bg:"var(--primary-soft)"};
+      const items = z.items.map(it=>Object.assign({}, it, {
+        style:it.style.replace("background:var(--primary-soft);color:var(--primary-fg-soft)","background:"+t.bg+";color:"+t.fg),
+        styleHover:"background:"+t.bg
+      }));
+      const isGrad = true;
+      return Object.assign({}, z, {
+        items, hasNote:!!z.note,
+        plainTitle: isGrad ? "" : z.title,
+        gradTitle: isGrad ? gradEl(z.title) : null,
+        titleStyle:"align-self:flex-start;font-size:15px;font-weight:700;letter-spacing:0.2px;color:"+(zoneColor[z.title] || "var(--muted-fg)")
+      });
+    });
+  }
+
+  filteredComponents(){
+    const q = this.state.compQuery.trim().toLowerCase();
+    return COMPONENTS.filter(c =>
+      (this.state.cat==="ทั้งหมด" || c.category===this.state.cat) &&
+      (!q || c.name.toLowerCase().includes(q) || c.id.includes(q) || c.desc.includes(q))
+    );
+  }
+
+  runCheck = () => {
+    if(this.state.checkInput.trim().length < 3){ this.setState({checkInvalid:true, checkPhase:"idle"}); return; }
+    this.setState({checkInvalid:false, checkPhase:"running", checkProgress:12});
+    clearInterval(this._ci);
+    this._ci = setInterval(()=>{
+      this.setState(s=>{
+        const n = s.checkProgress + 14;
+        if(n >= 100){ clearInterval(this._ci); return {checkProgress:100, checkPhase:"done"}; }
+        return {checkProgress:n};
+      });
+    }, 220);
+  };
+
+  renderVals(){
+    const s = this.state;
+    const isProject = s.track==="Project";
+    const buildPages = ["design-system","components","detail","patterns","design-check","storybook"];
+    const sbc = COMPONENTS.find(c=>c.id===s.sbId) || COMPONENTS[0];
+    const sbVariantOptions = (sbc.id==="ssk-badge"||sbc.id==="ssk-tag") ? ["solid","outline","subtle"] : ["solid","outline","ghost","solid-light"];
+    const H = {xs:"24px", sm:"32px", md:"40px", lg:"48px", xl:"56px"};
+    const FS = {xs:"12px", sm:"14px", md:"16px", lg:"18px", xl:"20px"};
+    const sbDims = "height:"+H[s.sbSize]+";padding:0 18px;font-size:"+FS[s.sbSize]+";";
+    const sbVariantStyle = s.sbVariant==="solid" ? "background:var(--primary);color:var(--primary-fg);border:1px solid var(--primary);" :
+      s.sbVariant==="solid-light" ? "background:var(--primary-soft);color:var(--primary-fg-soft);border:1px solid var(--primary-soft);" :
+      s.sbVariant==="outline" ? "background:var(--card);color:var(--primary);border:1px solid var(--primary);" :
+      "background:transparent;color:var(--primary);border:1px solid transparent;";
+    const sbStateStyle = s.sbState==="hover" ? "filter:brightness(0.94);" :
+      s.sbState==="loading" ? "opacity:0.85;cursor:progress;" :
+      s.sbState==="disabled" ? "opacity:0.5;cursor:not-allowed;" :
+      s.sbState==="error" ? "background:var(--rose-50);color:var(--rose-600);border-color:var(--rose-400);" :
+      s.sbState==="success" ? "background:var(--emerald-50);color:var(--emerald-600);border-color:var(--emerald-400);" : "";
+    const blocked = isProject && buildPages.includes(s.page);
+    const stub = STUBS[s.page];
+    const detail = COMPONENTS.find(c=>c.id===s.detailId) || COMPONENTS[0];
+    const comps = this.filteredComponents();
+    const q = s.paletteQuery.trim().toLowerCase();
+
+    const pages = [
+      ["Overview","overview"],["Set up","setup"],["Principles","principles"],["Process","process"],["Tokens","foundations"],
+      ["Brand","brand"],["Assets","assets"],["Skills","skills"],["Design system","design-system"],
+      ["Component library","components"],["Storybook","storybook"],["Patterns","patterns"],["Design check","design-check"],["Links & docs","resources"]
+    ].filter(p => !(isProject && buildPages.includes(p[1])));
+
+    let results = [];
+    pages.forEach(p=>{ if(!q || p[0].toLowerCase().includes(q)) results.push({kind:"หน้า", label:p[0], hint:"/"+(p[1]==="overview"?"":p[1]), go:()=>this.go(p[1]), kindStyle:this.badge("info")}); });
+    if(!isProject) COMPONENTS.forEach(c=>{ if(!q || c.name.toLowerCase().includes(q) || c.id.includes(q)) results.push({kind:"component", label:c.name, hint:c.id, go:()=>this.go("detail",{detailId:c.id}), kindStyle:this.badge("brand")}); });
+    if(!q) results = results.slice(0,7);
+    else results = results.slice(0,10);
+
+    const tokenRows = (TOKENS[s.foundationTab]||[]).map(t=>({
+      name:t.name, value:t.value, use:t.use,
+      nameStyle:"font-size:16px;"+(t.deprecated?"text-decoration:line-through;color:var(--muted-fg)":"color:var(--foreground)"),
+      badge:t.deprecated?"deprecated":"", badgeStyle:t.deprecated?this.badge("deprecated"):"display:none",
+      copyStyle:"height:32px;padding:0 12px;border-radius:6px;font-size:15px;font-weight:600;font-family:inherit;"+
+        (t.deprecated?"background:var(--muted);color:var(--muted-fg);border:1px solid var(--border);opacity:0.5;cursor:not-allowed":"background:var(--card);color:var(--foreground);border:1px solid var(--border);cursor:pointer"),
+      copy: t.deprecated ? ()=>{} : ()=>this.toast("คัดลอก "+t.name+" แล้ว","success")
+    }));
+
+    const stateDefs = [
+      {name:"default", note:"พร้อมใช้งาน", demo:"background:var(--primary);color:var(--primary-fg);border:1px solid var(--primary)", label:"สร้างออเดอร์", dot:"var(--emerald-600)"},
+      {name:"loading", note:"รอผลจาก server", demo:"background:var(--primary);color:var(--primary-fg);border:1px solid var(--primary);opacity:0.85", label:"กำลังบันทึก…", dot:"var(--sky-500)"},
+      {name:"empty", note:"ยังไม่มีข้อมูลให้ทำงานด้วย", demo:"background:transparent;color:var(--muted-fg);border:1px dashed var(--border)", label:"ยังไม่มีรายการ", dot:"var(--gray-400)"},
+      {name:"error", note:"ทำรายการไม่สำเร็จ", demo:"background:var(--rose-50);color:var(--rose-600);border:1px solid var(--rose-400)", label:"บันทึกไม่สำเร็จ", dot:"var(--rose-600)"},
+      {name:"success", note:"ยืนยันผลลัพธ์แล้ว", demo:"background:var(--emerald-50);color:var(--emerald-600);border:1px solid var(--emerald-400)", label:"บันทึกเรียบร้อย", dot:"var(--emerald-600)"},
+      {name:"disabled", note:"ยังไม่มีสิทธิ์ หรือเงื่อนไขไม่ครบ", demo:"background:var(--muted);color:var(--muted-fg);border:1px solid var(--border);opacity:0.5", label:"สร้างออเดอร์", dot:"var(--gray-400)"}
+    ];
+
+    const code2 = "<!-- Lit custom element · 0.27.1-beta.1 -->\n<"+detail.id+" size=\"md\">\n  สร้างออเดอร์\n</"+detail.id+">";
+    const code1 = "import '@sellsuki-org/sellsuki-components';\nimport '@sellsuki-org/sellsuki-components/style.css';\n\n// "+detail.file+"\nimport { "+detail.name.replace(/\s/g,"")+" } from '@sellsuki-org/sellsuki-components';";
+
+    const ruleRows = s.checkPhase==="done" ? RULES.map((r,i)=>{
+      const na = isProject && r.id==="translate";
+      const failed = i===1 || i===3;
+      const result = na ? "n/a" : failed ? "fail" : "pass";
+      return {
+        name:r.name, result, detail: na ? "rule นี้ไม่ใช้กับ track Project" : failed ? r.fail : r.pass,
+        rowStyle:"display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border-soft);"+(na?"opacity:0.5":""),
+        iconStyle:"width:6px;height:6px;flex:none;margin-top:12px;border-radius:9999px;background:"+(na?"var(--gray-400)":failed?"var(--rose-600)":"var(--emerald-600)"),
+        badgeStyle:this.badge(na?"muted":failed?"deprecated":"stable")
+      };
+    }) : [];
+
+    const passCount = ruleRows.filter(r=>r.result==="pass").length;
+
+    return {
+      theme:s.theme, track:s.track, role:s.role,
+      versionLabel:"DS "+s.version,
+      trackNote: isProject ? "กลุ่ม Components ถูกซ่อน — งาน Project ใช้ stack ของลูกค้า" : "เข้าถึงได้ทุกกลุ่ม รวม Components ที่ผูกกับ DS",
+      navLoading:s.navLoading, navReady:!s.navLoading,
+      zones:this.buildZones(),
+
+      openPalette:()=>this.setState({paletteOpen:true, paletteQuery:""}),
+      closePalette:()=>this.setState({paletteOpen:false}),
+      stop:(e)=>e.stopPropagation(),
+      paletteOpen:s.paletteOpen, paletteQuery:s.paletteQuery,
+      onPaletteQuery:(e)=>this.setState({paletteQuery:e.target.value}),
+      paletteResults:results, paletteEmpty:results.length===0,
+
+      setTrackProduct:()=>this.setState({track:"Product"}),
+      setTrackProject:()=>this.setState(st=>({track:"Project", page: buildPages.includes(st.page) ? st.page : st.page})),
+      trackProductStyle:this.pill(!isProject), trackProjectStyle:this.pill(isProject),
+      onRole:(e)=>this.setState({role:e.target.value}),
+      setV1:()=>this.setState({version:"1.0"}), setV2:()=>this.setState({version:"2.0"}), setV3:()=>{},
+      v1Style:this.vBtn(s.version==="1.0",false), v2Style:this.vBtn(s.version==="2.0",false), v3Style:this.vBtn(false,true),
+      toggleTheme:()=>this.setState(st=>({theme:st.theme==="light"?"dark":"light"})),
+
+      isOverview:s.page==="overview", isFoundations:s.page==="foundations",
+      isComponents:s.page==="components" && !blocked, isDetail:s.page==="detail" && !blocked,
+      isDesignCheck:s.page==="design-check" && !blocked, isStub:!!stub && !blocked, isBlocked:blocked,
+
+      goFoundations:()=>this.go("foundations"), goProcess:()=>this.go("process"),
+      goDesignCheck:()=>this.go("design-check"), backToComponents:()=>this.go("components"),
+
+      navMenus:this.buildMenus(), menuAnyOpen:!!s.menuOpen, closeMenus:()=>this.setState({menuOpen:null}),
+      sidebarStyle: s.page==="overview"
+        ? "display:none"
+        : "position:sticky;top:56px;width:248px;flex:none;height:calc(100vh - 56px);overflow-y:auto;background:var(--card);border-right:1px solid var(--border);padding:16px 12px 40px",
+      goHome:()=>this.go("overview"),
+      goLatest:()=>this.go("design-system"),
+      recCards:[
+        {zone:"Foundations", title:"Skills", tag:"ใช้บ่อย", tone:"brand", desc:"skill ที่ทีมและ agent เรียกใช้ได้ — suki-designer, delivery standard, design check", meta:"4 skill พร้อมใช้", cta:"เปิด Skills", page:"skills"},
+        {zone:"Components", title:"Component library", tag:"42 ตัว", tone:"info", desc:"tag ssk-* ทั้งหมดพร้อม props จริงจาก source — ค้นหาแล้วก็อป snippet ไปใช้", meta:"0.27.1-beta.1", cta:"เปิด library", page:"components"},
+        {zone:"Components", title:"Patterns", tag:"ล่าสุด", tone:"brand", desc:"การประกอบ component เป็น flow ที่ใช้ซ้ำได้ — list page, form, empty state, filter bar", meta:"เพิ่ม 3 pattern รอบนี้", cta:"ดู Patterns", page:"patterns"},
+        {zone:"Foundations", title:"Tokens", tag:"source of truth", tone:"muted", desc:"color, type, control-height และ radius ทั้งหมด อ่านตรงจาก theme file", meta:"200 custom properties", cta:"เปิด Tokens", page:"foundations"},
+        {zone:"Components", title:"Storybook", tag:"playground", tone:"muted", desc:"ลองสลับ variant, size และ state ของแต่ละ component ก่อนหยิบไปใช้", meta:"props จาก @property จริง", cta:"เปิด Storybook", page:"storybook"},
+        {zone:"Components", title:"Design check", tag:"ก่อน handoff", tone:"stable", desc:"เช็ค 6 gate — token-only, 6 states, a11y, tag ที่มีจริงใน package", meta:"รันได้ทุก spec", cta:"รัน Design check", page:"design-check"}
+      ].filter(c=>!(s.track==="Project" && c.zone==="Components")).map(c=>Object.assign({}, c, {
+        go:()=>this.go(c.page),
+        tagStyle:this.badge(c.tone),
+        style:"display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:186px;padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-family:inherit;color:var(--foreground);cursor:pointer;text-align:left;transition:all 150ms"
+      })),
+
+      entryCards:[
+        {title:"Product track", tag:"DS เต็ม", desc:"งานภายในที่ขึ้นด้วย Sellsuki DS — เข้าถึง Component library, Patterns และ Design check", cta:"ไปที่ Component library", go:()=>this.setState({track:"Product", page:"components"})},
+        {title:"Project track", tag:"ห้ามแตะ DS", desc:"งานลูกค้าที่ใช้ stack ของลูกค้า — ใช้ได้เฉพาะกลุ่ม Foundations (Tokens, Brand, Assets, Skills)", cta:"ไปที่ Tokens", go:()=>this.setState({track:"Project", page:"foundations"})},
+        {title:"เข้าตาม role", tag:s.role, desc:"PO เริ่มที่ Process · UXUI เริ่มที่ Foundations · DEV เริ่มที่ Design system", cta:"ไปที่ Process", go:()=>this.go("process")}
+      ].map(c=>Object.assign({}, c, {
+        tagStyle:this.badge("brand"),
+        style:"display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-family:inherit;cursor:pointer;text-align:left;transition:all 150ms",
+      })),
+
+      feedLoading:s.feedState==="loading", feedEmpty:s.feedState==="empty", feedError:s.feedState==="error", feedReady:s.feedState==="ready",
+      reloadFeed:()=>{ this.setState({feedState:"loading"}); setTimeout(()=>this.setState({feedState:"ready"}), 900); },
+      cycleFeedState:()=>this.setState(st=>({feedState: st.feedState==="ready"?"empty": st.feedState==="empty"?"error":"ready"})),
+      feed:[
+        {kind:"type", title:"เปลี่ยน default typeface เป็น Noto Sans Thai บน type scale base-16 (9 role token)", meta:"--ssk-type-* · DB HeaventRounded ไม่ฝังมาแล้ว", date:"0.27.1-beta.1", tagStyle:this.badge("info")},
+        {kind:"new", title:"ssk-text-editor + ssk-text-viewer (tiptap) และ dynamic-table locked columns", meta:"merged จาก main 0.27.0", date:"0.27.1-beta.1", tagStyle:this.badge("brand")},
+        {kind:"new", title:"ssk-search — ช่องค้นหา canonical พร้อม event ssk-search แบบ debounce", meta:"components/search", date:"0.27.1-beta.1", tagStyle:this.badge("brand")},
+        {kind:"a11y", title:"เพิ่ม role + keyboard support ให้ modal, drawer, tabs, dropdown, accordion, menu, sidebar", meta:"accessibility sweep", date:"0.27.1-beta.1", tagStyle:this.badge("stable")},
+        {kind:"token", title:"control-height token (24/32/40/48/56px) ใช้ร่วมกันระหว่าง button และ sidebar-item", meta:"--ssk-control-height-*", date:"0.27.1-beta.1", tagStyle:this.badge("info")}
+      ],
+      roleNote: s.role==="PO" ? "เขียน acceptance criteria จาก Process และเช็คว่า spec ผ่าน gate ก่อนส่งต่อ" : s.role==="DEV" ? "อ่าน translation table ก่อน build — DS 2.0 ในดีไซน์ต้องแปลงเป็น DS 1.0 ตอน production" : "ออกแบบด้วย DS 2.0 และรัน Design check ก่อน handoff ทุกครั้ง",
+      roleLinks:[
+        {label:"Process · 5 stage", go:()=>this.go("process")},
+        {label:"Tokens", go:()=>this.go("foundations")},
+        {label:"Design check", go:()=>this.go("design-check")}
+      ],
+      flags:[
+        {name:"ssk-search", fallback:"ช่องค้นหา canonical + event debounce"},
+        {name:"ssk-text-editor / ssk-text-viewer", fallback:"rich text ด้วย tiptap + DOMPurify"},
+        {name:"ssk-sidebar-submenu", fallback:"nav สองระดับ พร้อม flyout ตอนหุบ"},
+        {name:"dynamic-table locked columns", fallback:"pin คอลัมน์นำระหว่าง scroll สองแกน"}
+      ],
+
+      foundationTabs:["color","type","font-size","control","font","weight"].map(t=>({
+        label:t, go:()=>this.setState({foundationTab:t}),
+        style:"height:38px;padding:0 14px;background:transparent;border:none;border-bottom:2px solid "+(s.foundationTab===t?"var(--primary)":"transparent")+";color:"+(s.foundationTab===t?"var(--primary)":"var(--muted-fg)")+";font-size:15px;font-weight:600;font-family:inherit;cursor:pointer"
+      })),
+      isColorTab:s.foundationTab==="color", isTypeTab:s.foundationTab==="type",
+      isTableTab:["font-size","control","font","weight"].includes(s.foundationTab),
+      tokenRows, tokensEmpty:tokenRows.length===0,
+      swatches:SWATCHES.map(w=>Object.assign({}, w, {
+        chip:"display:block;height:64px;background:"+w.bg+";border-bottom:1px solid var(--border)",
+        copy:()=>this.toast("คัดลอก "+w.value+" แล้ว","success")
+      })),
+
+      compQuery:s.compQuery,
+      onCompQuery:(e)=>this.setState({compQuery:e.target.value}),
+      catChips:CATS.map(c=>({
+        label:c, go:()=>this.setState({cat:c}),
+        style:"height:34px;padding:0 14px;border-radius:9999px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;"+
+          (s.cat===c ? "background:var(--primary-soft);color:var(--primary-fg-soft);border:1px solid var(--orange-200)" : "background:var(--card);color:var(--muted-fg);border:1px solid var(--border)")
+      })),
+      reloadComponents:()=>{ this.setState({compLoading:true}); setTimeout(()=>this.setState({compLoading:false}), 800); },
+      clearFilters:()=>this.setState({compQuery:"", cat:"ทั้งหมด"}),
+      compLoading:s.compLoading, compEmpty:!s.compLoading && comps.length===0, compReady:!s.compLoading && comps.length>0,
+      componentCountLabel: comps.length+" tag จาก src/main.ts · "+(s.cat==="ทั้งหมด"?"ทุก layer":s.cat),
+      skeletons:[1,2,3,4,5,6],
+      componentList:comps.map(c=>Object.assign({}, c, {
+        go:()=>this.go("detail",{detailId:c.id, previewState:"ready"}),
+        statusStyle:this.badge(c.status==="stable"?"stable":"preview"),
+        dsStyle:this.badge(c.category==="elements"?"info":c.category==="components"?"brand":"muted"),
+        cardStyle:"display:flex;flex-direction:column;gap:8px;min-height:172px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-family:inherit;cursor:pointer;text-align:left;transition:all 150ms"
+      })),
+
+      detail:Object.assign({}, detail, {
+        statusStyle:this.badge(detail.status==="stable"?"stable":"preview"),
+        dsStyle:this.badge(detail.category==="elements"?"info":detail.category==="components"?"brand":"muted"),
+        whenToUse:detail.id==="ssk-badge"
+          ? ["variant subtle + themeColor success/warning/danger/info → บอกสถานะ","variant solid + primary → label หรือ New","variant outline + primary → tag หรือ category","หลีกเลี่ยง themeColor secondary — ออกเป็นสีแดงใน admin app ให้ใช้ dark สำหรับ neutral"]
+          : ["ประกอบผ่าน tag "+detail.id+" ตามที่ export ใน src/main.ts","อ่าน props ที่มีจริงจาก "+detail.file,"ค่า default ของ size คือ md (ผูก --ssk-control-height-md 40px)"],
+        anatomy:[{n:"1",label:"tag: "+detail.id},{n:"2",label:"source: "+detail.file},{n:"3",label:"theme: consume themeContext (ssk-theme-provider)"},{n:"4",label:"font: --ssk-font-family-thai (Noto Sans Thai)"}],
+
+        a11y:["0.27.1-beta.1 เพิ่ม role + keyboard support ให้ modal, drawer, tabs, dropdown, accordion, menu, sidebar, toggle, alert, spinner, divider","ssk-sidebar-submenu: Enter/Space toggle · Arrow/Home/End roving focus · ←/→ collapse/expand","ssk-sidebar-group header เป็น disclosure จริง (role=button, aria-expanded/aria-controls)","icon-only ต้องมี label กำกับเสมอ"],
+        noProps:(detail.props||[]).length===0,
+        tokens:["--ssk-type-body","--ssk-font-size-md","--ssk-control-height-md","--ssk-font-family-thai","--ssk-colors-primary"]
+      }),
+      states:stateDefs.map(st=>({
+        name:st.name, note:st.note, demoLabel:st.label,
+        dotStyle:"width:8px;height:8px;border-radius:9999px;background:"+st.dot,
+        demoStyle:"display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:6px;font-size:15px;font-weight:600;"+st.demo
+      })),
+      previewLoading:s.previewState==="loading", previewError:s.previewState==="error", previewReady:s.previewState==="ready",
+      reloadPreview:()=>{ this.setState({previewState:"loading"}); setTimeout(()=>this.setState({previewState: detail.status==="preview" ? "error" : "ready"}), 900); },
+      setCodeDs1:()=>this.setState({codeVersion:"1.0"}), setCodeDs2:()=>this.setState({codeVersion:"2.0"}),
+      codeDs1Style:this.vBtn(s.codeVersion==="1.0",false), codeDs2Style:this.vBtn(s.codeVersion==="2.0",false),
+      codeSample: s.codeVersion==="1.0" ? code1 : code2,
+      copyCode:()=>this.toast("คัดลอกโค้ดแล้ว","success"),
+
+      checkInput:s.checkInput, checkInvalid:s.checkInvalid,
+      onCheckInput:(e)=>this.setState({checkInput:e.target.value, checkInvalid:false}),
+      checkInputStyle:"min-height:120px;padding:12px;background:var(--background);color:var(--foreground);border:1px solid "+(s.checkInvalid?"var(--rose-400)":"var(--border)")+";border-radius:6px;font-size:15px;font-family:inherit;resize:vertical;outline:none",
+      runCheck:this.runCheck,
+      resetCheck:()=>{ clearInterval(this._ci); this.setState({checkInput:"", checkPhase:"idle", checkProgress:0, checkInvalid:false}); },
+      runButtonLabel: s.checkPhase==="running" ? "กำลังตรวจ…" : "Run check",
+      runButtonStyle:"height:40px;padding:0 18px;border-radius:6px;border:none;font-size:15px;font-weight:600;font-family:inherit;"+
+        (s.checkPhase==="running" ? "background:var(--primary);color:var(--primary-fg);opacity:0.7;cursor:progress" : "background:var(--primary);color:var(--primary-fg);cursor:pointer"),
+      progressStyle:"height:100%;width:"+s.checkProgress+"%;background:var(--primary);transition:width 200ms",
+      checkStatusLabel: s.checkPhase==="idle" ? "idle — ยังไม่ได้รัน" : s.checkPhase==="running" ? "กำลังรัน 5 rule…" : "ตรวจเสร็จ "+passCount+"/"+ruleRows.length+" ผ่าน",
+      checkIdle:s.checkPhase!=="done", checkRules:ruleRows,
+      reportBadge: s.checkPhase==="done" ? (passCount===ruleRows.length ? "ผ่านทั้งหมด" : "ต้องแก้") : "ยังไม่มีรายงาน",
+      reportBadgeStyle: this.badge(s.checkPhase!=="done" ? "muted" : passCount===ruleRows.length ? "stable" : "deprecated"),
+
+      isStorybook:s.page==="storybook" && !blocked,
+      isBrand:s.page==="brand", isAssets:s.page==="assets", isSkills:s.page==="skills",
+      isSetup:s.page==="setup",
+      setupUsageCode:'<ssk-theme-provider>\n  <ssk-i18n-provider locale="th">\n    <ssk-button variant="solid" size="md" themeColor="primary">\n      สร้างออเดอร์\n    </ssk-button>\n  </ssk-i18n-provider>\n</ssk-theme-provider>',
+      copyBtn:"height:30px;padding:0 12px;flex:none;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer",
+      copyClone:()=>this.toast("คัดลอกคำสั่ง clone แล้ว","success"),
+      copyInstall:()=>this.toast("คัดลอกคำสั่งติดตั้งแล้ว","success"),
+      copyImport:()=>this.toast("คัดลอก import แล้ว","success"),
+      copyUsage:()=>this.toast("คัดลอกตัวอย่างแล้ว","success"),
+      copyStorybook:()=>this.toast("คัดลอกคำสั่ง storybook แล้ว","success"),
+      goBrand:()=>this.go("brand"),
+      fontFiles:[
+        {name:"Noto Sans Thai · Regular 400", file:"Google Fonts (web)", tag:"font หลัก", family:"'Noto Sans Thai'", w:400, tone:"brand"},
+        {name:"Noto Sans Thai · Medium 500", file:"Google Fonts (web)", tag:"font หลัก", family:"'Noto Sans Thai'", w:500, tone:"brand"},
+        {name:"Noto Sans Thai · Bold 700", file:"Google Fonts (web)", tag:"font หลัก", family:"'Noto Sans Thai'", w:700, tone:"brand"},
+        {name:"DB HeaventRounded · Regular / Med / Bold / Black", file:"fonts/DBHeaventRounded-*.woff2", tag:"fallback", family:"'DB HeaventRounded'", w:400, tone:"muted"}
+      ].map(f=>Object.assign({}, f, {
+        sample:"width:82px;flex:none;font-size:18px;color:var(--foreground);font-family:"+f.family+";font-weight:"+f.w,
+        badge:this.badge(f.tone)
+      })),
+      skills:[
+        {id:"suki-designer", stage:"Stage 4", status:"พร้อมใช้", desc:"ประกอบงานที่ออกแบบไว้ให้เป็น markup ที่ใช้ tag จริงของ @sellsuki-org/sellsuki-components พร้อม props ตาม source", track:"PRODUCT", tone:"stable"},
+        {id:"design-check", stage:"Stage 5", status:"พร้อมใช้", desc:"รัน checklist 5 rule เดียวกับหน้า Design check — 6-states · a11y · token-only · ใช้ tag ที่มีจริงใน package · handoff shippable", track:"PRODUCT + PROJECT", tone:"stable"},
+        {id:"sellsuki-delivery-standard", stage:"Stage 1–5", status:"พร้อมใช้", desc:"pipeline เดียวครอบทั้ง PO / UXUI / DEV แยก track Product กับ Project และ auto-plan ตามขนาดงาน S/M/L", track:"PRODUCT + PROJECT", tone:"stable"},
+        {id:"ssk (CLI)", stage:"Stage 4", status:"จาก package", desc:"CLI ที่มากับ @sellsuki-org/sellsuki-components พร้อม claude-templates สำหรับ scaffold component", track:"PRODUCT", tone:"preview"}
+      ].map(k=>Object.assign({}, k, {stageStyle:this.badge("info"), statusStyle:this.badge(k.tone)})),
+      sbList:COMPONENTS.map(c=>({
+        name:c.name, short:c.id.replace("ssk-",""),
+        go:()=>this.setState({sbId:c.id}),
+        style:"display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:none;border-radius:6px;font-size:16px;font-family:inherit;cursor:pointer;"+
+          (s.sbId===c.id ? "background:var(--primary-soft);color:var(--primary-fg-soft);font-weight:700" : "background:transparent;color:var(--foreground)")
+      })),
+      sbCurrent: sbc,
+      sbIsInput: sbc.id==="ssk-input" || sbc.id==="ssk-textarea" || sbc.id==="ssk-search",
+      sbIsBadge: sbc.id==="ssk-badge",
+      sbIsButton: !(sbc.id==="ssk-input"||sbc.id==="ssk-textarea"||sbc.id==="ssk-search"||sbc.id==="ssk-badge"),
+      sbVariants:sbVariantOptions.map(v=>({label:v, go:()=>this.setState({sbVariant:v}), style:this.chip(s.sbVariant===v)})),
+      sbSizes:["xs","sm","md","lg","xl"].map(v=>({label:v, go:()=>this.setState({sbSize:v}), style:this.chip(s.sbSize===v)})),
+      sbStates:["default","hover","loading","success","error","disabled"].map(v=>({label:v, go:()=>this.setState({sbState:v}), style:this.chip(s.sbState===v)})),
+      sbVariantNote: sbc.category==="elements" && (sbc.id==="ssk-badge"||sbc.id==="ssk-tag") ? "BadgeVariants" : sbc.id==="ssk-button" ? "ButtonVariants" : "size + themeColor",
+      sbStateLabel: s.sbState,
+      sbButtonLabel: s.sbState==="loading" ? "กำลังบันทึก…" : "สร้างออเดอร์",
+      sbButtonStyle: "display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font-family:inherit;font-weight:600;"+sbDims+sbVariantStyle+sbStateStyle,
+      sbInputText: s.sbState==="empty" ? "" : "สมชาย ใจดี",
+      sbInputStyle: "display:flex;align-items:center;padding:0 12px;border-radius:6px;background:var(--card);"+sbDims+
+        (s.sbState==="error" ? "border:1px solid var(--rose-400);color:var(--rose-600)" :
+         s.sbState==="disabled" ? "border:1px solid var(--border);background:var(--muted);color:var(--muted-fg);opacity:0.5" :
+         s.sbState==="hover" ? "border:1px solid var(--primary);color:var(--foreground)" : "border:1px solid var(--border);color:var(--foreground)"),
+      sbBadgeStyle: this.badge(s.sbState==="error" ? "deprecated" : s.sbState==="success" ? "stable" : s.sbState==="disabled" ? "muted" : "brand"),
+      sbCode: "import '@sellsuki-org/sellsuki-components';\nimport '@sellsuki-org/sellsuki-components/style.css';\n\n<"+sbc.id+"\n  variant=\""+s.sbVariant+"\"\n  size=\""+s.sbSize+"\"\n  themeColor=\"primary\""+(s.sbState==="loading"?"\n  loading":s.sbState==="disabled"?"\n  disabled":"")+"\n>\n  สร้างออเดอร์\n</"+sbc.id+">",
+
+      stub: stub || {zone:"", title:"", desc:"", sections:[]},
+
+      toastVisible:!!s.toast,
+      toastMessage: s.toast ? s.toast.msg : "",
+      toastStyle:"display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:8px;box-shadow:var(--elevation-lg);font-size:16px",
+      toastDotStyle:"width:8px;height:8px;border-radius:9999px;background:var(--emerald-600)"
+    };
+  }
+}
+</script>
+</body>
+</html>
