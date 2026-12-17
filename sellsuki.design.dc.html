@@ -731,59 +731,307 @@ a:hover{color:var(--primary-hover);text-decoration:underline}
       </sc-if>
 
       <sc-if value="{{ isDesignCheck }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:1120px;display:flex;flex-direction:column;gap:24px">
+        <div style="max-width:1180px;display:flex;flex-direction:column;gap:24px">
           <div>
-            <div style="font-size:15px;color:var(--muted-fg)">Components · เฉพาะงานที่ขึ้นด้วย Sellsuki DS</div>
+            <div style="font-size:15px;color:var(--muted-fg)">Components — ตรวจคุณภาพเว็บก่อน handoff</div>
             <h1 style="font-size:24px">Design check</h1>
-            <p style="font-size:16px;color:var(--muted-fg);max-width:65ch">linter สำหรับ design — รันก่อน handoff (Process · Stage 5) เพื่อเช็คว่า screen ผ่านมาตรฐานครบทุกข้อ</p>
+            <p style="font-size:16px;color:var(--muted-fg);max-width:68ch">{{ checkIntro }}</p>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">
+          <div style="{{ engineBarStyle }}">
+            <span style="{{ engineDotStyle }}"></span>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:16px;font-weight:500">{{ engineTitle }}</div>
+              <div style="font-size:15px;color:var(--muted-fg);line-height:1.45">{{ engineDetail }}</div>
+            </div>
+            <sc-if value="{{ needLogin }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ loginHref }}" style="display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:36px;padding:0 14px;background:var(--primary);border:1px solid var(--primary);border-radius:6px;color:var(--primary-fg);font-size:15px;font-weight:600;text-decoration:none;flex:none">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+                เข้าสู่ระบบด้วย Google</a>
+            </sc-if>
+            <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ signOut }}" style="height:36px;padding:0 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;flex:none" style-hover="background:var(--muted)">ออกจากระบบ</button>
+            </sc-if>
+            <button onClick="{{ refreshEngine }}" style="height:36px;padding:0 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;flex:none" style-hover="background:var(--muted)">เช็คอีกครั้ง</button>
+          </div>
+          <sc-if value="{{ engineOffline }}" hint-placeholder-val="{{ false }}">
+            <pre style="margin:0;padding:14px 20px;background:var(--code-bg);color:var(--code-text);border:1px solid var(--border);border-radius:12px;font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;line-height:1.6;overflow-x:auto">node local-check/server.mjs     # รันที่โฟลเดอร์โปรเจกต์
+# แล้วเปิด http://localhost:4545/ → เมนู Design check</pre>
+          </sc-if>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start">
             <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px">
-              <div style="font-size:18px;font-weight:500">Submit</div>
-              <label style="font-size:15px;color:var(--muted-fg)">วาง screen / flow หรือใส่ Pattern / Component ID</label>
-              <textarea value="{{ checkInput }}" onChange="{{ onCheckInput }}" placeholder="เช่น ssk-table หรือวาง URL ของ flow…" style="{{ checkInputStyle }}"></textarea>
-              <sc-if value="{{ checkInvalid }}" hint-placeholder-val="{{ false }}">
-                <div style="display:flex;align-items:center;gap:8px;font-size:15px;color:var(--rose-600)">
-                  <span style="width:6px;height:6px;border-radius:9999px;background:var(--rose-600)"></span>
-                  <span>ต้องมีอย่างน้อย 3 ตัวอักษร — ใส่ Component ID หรือ URL ของ flow</span>
+              <div style="font-size:18px;font-weight:500">ตรวจเว็บ</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:15px;color:var(--muted-fg)">URL ของเว็บที่จะตรวจ</span>
+                <input value="{{ checkUrl }}" onChange="{{ onCheckUrl }}" onKeyDown="{{ onCheckKey }}" placeholder="https://example.com" style="{{ checkInputStyle }}"></input>
+                <sc-if value="{{ pfShow }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted-fg);min-width:0">
+                    <span style="{{ pfDotStyle }}"></span>
+                    <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pfText }}</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ checkInvalid }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:15px;color:var(--rose-600)">
+                    <span style="width:6px;height:6px;flex:none;border-radius:9999px;background:var(--rose-600)"></span>
+                    <span>{{ checkError }}</span>
+                  </div>
+                </sc-if>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:15px;color:var(--muted-fg)">ขอบเขตการตรวจ</span>
+                <div style="display:flex;gap:4px;padding:3px;background:var(--muted);border-radius:8px;align-self:flex-start">
+                  <sc-for list="{{ checkScopeOptions }}" as="o" hint-placeholder-count="3">
+                    <button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+                  </sc-for>
+                </div>
+                <span style="font-size:15px;color:var(--muted-fg)">{{ checkScopeHint }}</span>
+              </div>
+
+              <sc-if value="{{ cloudMode }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:15px;color:var(--muted-fg)">ให้ AI ช่วยตรวจ</span>
+                  <div style="display:flex;gap:4px;padding:3px;background:var(--muted);border-radius:8px;align-self:flex-start">
+                    <sc-for list="{{ checkAiOptions }}" as="o" hint-placeholder-count="2">
+                      <button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                  <span style="font-size:15px;color:var(--muted-fg)">{{ checkAiHint }}</span>
                 </div>
               </sc-if>
+
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:15px;color:var(--muted-fg)">ประเภทเว็บ (ไม่บังคับ)</span>
+                <sc-for list="{{ checkTypeOptions }}" as="t" hint-placeholder-count="3">
+                  <button onClick="{{ t.pick }}" style="{{ t.style }}">
+                    <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:16px;font-weight:600">{{ t.name }}</span><span style="{{ t.recStyle }}">{{ t.recLabel }}</span></span>
+                    <span style="font-size:15px;color:var(--muted-fg)">{{ t.hint }}</span>
+                  </button>
+                </sc-for>
+                <span style="font-size:15px;color:var(--muted-fg)">{{ checkTypeHint }}</span>
+              </div>
+
+              <sc-if value="{{ isProjectCheck }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:8px;padding:14px;border:1px dashed var(--border);border-radius:8px">
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-size:16px;font-weight:600">CI ของลูกค้า (ไม่บังคับ)</span>
+                    <span style="font-size:15px;color:var(--muted-fg)">ใส่แล้วระบบจะเทียบสีและฟอนต์ในหน้ากับ CI และนับเป็นคะแนน</span>
+                  </div>
+                  <span style="font-size:15px;color:var(--muted-fg)">สีแบรนด์ — พิมพ์ hex หรือวาง CSS variables / tokens JSON (สีแรก = สีหลัก)</span>
+                  <textarea value="{{ ciColorsText }}" onChange="{{ onCiColors }}" rows="3" placeholder="#0A78C8, #F36F25" style="{{ textareaStyle }}"></textarea>
+                  <sc-if value="{{ hasCiChips }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-wrap:wrap;gap:8px">
+                      <sc-for list="{{ ciChips }}" as="c" hint-placeholder-count="3">
+                        <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 4px;border:1px solid var(--border);border-radius:9999px;font-size:15px">
+                          <span style="{{ c.dot }}"></span>{{ c.hex }}
+                        </span>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <span style="font-size:15px;color:var(--muted-fg)">ฟอนต์ — คั่นด้วยจุลภาค</span>
+                  <input value="{{ ciFonts }}" onChange="{{ onCiFonts }}" placeholder="Kanit, Noto Sans Thai" style="{{ ciFontStyle }}"></input>
+                  <label style="align-self:flex-start;display:inline-flex;align-items:center;height:36px;padding:0 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:15px;font-weight:600;cursor:pointer" style-hover="background:var(--muted)">
+                    อัปโหลดไฟล์ CI (รูป, CSS, JSON)
+                    <input type="file" accept="image/*,.css,.scss,.json,.js,.txt,.pdf" onChange="{{ onCiFile }}" style="display:none"></input>
+                  </label>
+                  <sc-if value="{{ hasCiNote }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:15px;color:var(--muted-fg)">{{ ciNote }}</span>
+                  </sc-if>
+                </div>
+              </sc-if>
+
               <div style="display:flex;gap:10px">
-                <button onClick="{{ runCheck }}" style="{{ runButtonStyle }}">{{ runButtonLabel }}</button>
-                <button onClick="{{ resetCheck }}" style="height:40px;padding:0 16px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">ล้าง</button>
+                <button onClick="{{ runCheck }}" disabled="{{ runDisabled }}" style="{{ runButtonStyle }}">{{ runButtonLabel }}</button>
+                <button onClick="{{ secondaryCheck }}" style="height:40px;padding:0 16px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="background:var(--muted)">{{ secondaryLabel }}</button>
               </div>
-              <div style="height:6px;border-radius:9999px;background:var(--muted);overflow:hidden">
-                <div style="{{ progressStyle }}"></div>
-              </div>
-              <div style="font-size:15px;color:var(--muted-fg)">{{ checkStatusLabel }}</div>
+              <div style="font-size:15px;color:var(--muted-fg);line-height:1.45">ใช้เวลาประมาณ 1 นาที ตรวจครบทุกข้อในเกณฑ์ แล้วให้คะแนนเต็ม 100</div>
+
             </div>
 
             <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)">
-                <span style="font-size:18px;font-weight:500">Checklist report</span>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)">
+                <span style="font-size:18px;font-weight:500">ผลการตรวจ</span>
                 <span style="{{ reportBadgeStyle }}">{{ reportBadge }}</span>
               </div>
-              <sc-if value="{{ checkIdle }}" hint-placeholder-val="{{ true }}">
+              <sc-if value="{{ resultIdle }}" hint-placeholder-val="{{ true }}">
                 <div style="padding:56px 24px;text-align:center;color:var(--muted-fg)">
-                  <div style="font-size:18px;color:var(--foreground)">ยังไม่ได้ submit</div>
-                  <div style="font-size:15px;margin-top:4px">ใส่ screen หรือ Component ID ทางซ้ายแล้วกด Run check</div>
+                  <div style="font-size:18px;color:var(--foreground)">ยังไม่มีผลตรวจ</div>
+                  <div style="font-size:15px;margin-top:4px">วาง URL ทางซ้าย เลือกขอบเขตการตรวจ แล้วกดตรวจ</div>
                 </div>
               </sc-if>
-              <div style="padding:8px 20px 20px">
-                <sc-for list="{{ checkRules }}" as="r" hint-placeholder-count="0">
-                  <div style="{{ r.rowStyle }}">
-                    <span style="{{ r.iconStyle }}"></span>
-                    <div style="flex:1;min-width:0">
-                      <div style="font-size:16px">{{ r.name }}</div>
-                      <div style="font-size:16px;color:var(--muted-fg);line-height:1.35">{{ r.detail }}</div>
+              <sc-if value="{{ resultRunning }}" hint-placeholder-val="{{ false }}">
+                <div aria-live="polite" style="padding:20px;display:flex;flex-direction:column;gap:16px">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+                    <div style="min-width:0">
+                      <div style="font-size:15px;font-weight:600;color:var(--primary-fg-soft)">กำลังวิเคราะห์</div>
+                      <div style="font-size:20px;font-weight:600;line-height:1.3;word-break:break-all">{{ runningHost }}</div>
+                      <div style="font-size:15px;color:var(--muted-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ runningTitle }}</div>
                     </div>
-                    <span style="{{ r.badgeStyle }}">{{ r.result }}</span>
+                    <span style="font-size:30px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;flex:none">{{ shownPct }}</span>
                   </div>
-                </sc-for>
-              </div>
+                  <div style="height:8px;border-radius:9999px;background:var(--muted);overflow:hidden">
+                    <div style="{{ procBarStyle }}"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--muted-fg)">
+                    <span>ใช้เวลาประมาณ 1 นาที ปิดหน้านี้ได้ ระบบยังตรวจต่อในเครื่อง</span>
+                    <span style="flex:none;font-variant-numeric:tabular-nums">{{ elapsedLabel }}</span>
+                  </div>
+                  <div style="padding:12px 14px;border-radius:10px;background:var(--primary-soft);border:1px solid var(--orange-200);display:flex;flex-direction:column;gap:2px;min-width:0">
+                    <span style="font-size:15px;font-weight:600;color:var(--primary-fg-soft)">{{ liveTitle }}</span>
+                    <span style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ liveDetail }}</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column">
+                    <sc-for list="{{ procStages }}" as="st" hint-placeholder-count="7">
+                      <div style="display:flex;align-items:center;gap:10px;padding:7px 0">
+                        <span style="{{ st.iconStyle }}">{{ st.icon }}</span>
+                        <span style="{{ st.labelStyle }}">{{ st.label }}</span>
+                        <span style="font-size:15px;color:var(--muted-fg);font-variant-numeric:tabular-nums">{{ st.time }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ hasMeasure }}" hint-placeholder-val="{{ false }}">
+                    <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                        <span style="font-size:16px;font-weight:600">ผลวัดเบื้องต้น</span>
+                        <span style="{{ measureBadgeStyle }}">ยังไม่ใช่คะแนน</span>
+                      </div>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px">
+                        <sc-for list="{{ measureChips }}" as="m" hint-placeholder-count="6">
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:var(--muted)">
+                            <span style="font-size:15px">{{ m.label }}</span>
+                            <span style="{{ m.valueStyle }}">{{ m.value }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                      <div style="display:flex;gap:8px;align-items:flex-start">
+                        <img src="{{ measureShotMobile }}" alt="screenshot 375px" style="{{ measureShotMobileStyle }}"></img>
+                        <img src="{{ measureShotDesktop }}" alt="screenshot 1440px" style="{{ measureShotDesktopStyle }}"></img>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--muted);font-size:15px;color:var(--muted-fg);line-height:1.45">
+                    <span style="font-weight:600;color:var(--foreground);flex:none">รู้ไหม</span>
+                    <span>{{ tipText }}</span>
+                  </div>
+                  <sc-if value="{{ showSlow }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:10px 12px;border-radius:10px;background:var(--amber-50);border:1px solid var(--amber-200);font-size:15px;line-height:1.45">
+                      <b style="font-weight:600">ใช้เวลานานกว่าปกติ</b> — เว็บนี้ใหญ่หรือตอบช้า ระบบยังทำงานอยู่ รอสักครู่
+                    </div>
+                  </sc-if>
+                  <button onClick="{{ toggleLog }}" style="align-self:flex-start;padding:0;border:none;background:none;color:var(--muted-fg);font-size:15px;font-family:inherit;text-decoration:underline;cursor:pointer">{{ logToggleLabel }}</button>
+                  <sc-if value="{{ showLog }}" hint-placeholder-val="{{ false }}">
+                    <div style="max-height:168px;overflow:auto;padding:10px 12px;background:var(--code-bg);border:1px solid var(--border-soft);border-radius:8px;font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;line-height:1.5;color:var(--muted-fg)">
+                      <sc-for list="{{ checkLog }}" as="l" hint-placeholder-count="3">
+                        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l }}</div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+              <sc-if value="{{ resultError }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:28px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px">
+                  <span style="{{ failBadgeStyle }}">{{ failBadge }}</span>
+                  <div style="font-size:20px;font-weight:600">{{ failTitle }}</div>
+                  <div style="font-size:16px;color:var(--muted-fg);line-height:1.5;word-break:break-word">{{ jobError }}</div>
+                  <sc-if value="{{ failIsAuth }}" hint-placeholder-val="{{ false }}">
+                    <pre style="margin:0;align-self:stretch;padding:12px 14px;background:var(--code-bg);color:var(--code-text);border:1px solid var(--border);border-radius:8px;font-family:'SFMono-Regular',Consolas,monospace;font-size:15px;overflow-x:auto">claude auth login</pre>
+                  </sc-if>
+                  <button onClick="{{ retryCheck }}" style="height:40px;padding:0 18px;border-radius:6px;border:none;background:var(--primary);color:var(--primary-fg);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:4px">ลองใหม่</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ resultDone }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:20px;display:flex;flex-direction:column;gap:24px">
+                  <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+                    <div style="{{ totalRingStyle }}">
+                      <div style="width:100px;height:100px;border-radius:9999px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center">
+                        <span style="font-size:30px;font-weight:700;line-height:1.1">{{ totalLabel }}</span>
+                        <span style="font-size:15px;color:var(--muted-fg)">/ 100</span>
+                      </div>
+                    </div>
+                    <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px">
+                      <span style="font-size:15px;color:var(--muted-fg);word-break:break-all">{{ resultUrl }}</span>
+                      <span style="font-size:20px;font-weight:600;line-height:1.35">{{ verdictLine }}</span>
+                      <span style="font-size:16px;color:var(--muted-fg);line-height:1.5">{{ resultSummary }}</span>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+                        <sc-for list="{{ countChips }}" as="c" hint-placeholder-count="4">
+                          <span style="{{ c.style }}">{{ c.label }}</span>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+                    <sc-for list="{{ groupCards }}" as="g" hint-placeholder-count="3">
+                      <div style="border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+                        <div style="{{ g.ringStyle }}">
+                          <div style="width:52px;height:52px;border-radius:9999px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700">{{ g.scoreLabel }}</div>
+                        </div>
+                        <span style="font-size:16px;font-weight:600">{{ g.name }}</span>
+                        <span style="font-size:15px;color:var(--muted-fg)">{{ g.cover }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:4px">
+                    <span style="font-size:18px;font-weight:500;margin-bottom:6px">คะแนนรายหมวด</span>
+                    <sc-for list="{{ categoryRows }}" as="c" hint-placeholder-count="8">
+                      <div style="display:grid;grid-template-columns:minmax(0,1fr) 96px 64px;gap:12px;align-items:center;padding:6px 0">
+                        <span style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="font-weight:600">{{ c.id }}</b> {{ c.name }}</span>
+                        <div style="height:6px;border-radius:9999px;background:var(--muted);overflow:hidden"><div style="{{ c.barStyle }}"></div></div>
+                        <span style="font-size:15px;text-align:right;color:var(--muted-fg)">{{ c.scoreLabel }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column">
+                    <span style="font-size:18px;font-weight:500;margin-bottom:6px">ต้องแก้ก่อน</span>
+                    <sc-for list="{{ topIssues }}" as="i" hint-placeholder-count="3">
+                      <div style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid var(--border-soft)">
+                        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                          <span style="{{ i.sevStyle }}">{{ i.sevLabel }}</span>
+                          <span style="{{ i.groupStyle }}">{{ i.groupLabel }}</span>
+                          <span style="font-size:15px;color:var(--muted-fg)">{{ i.meta }}</span>
+                        </div>
+                        <span style="font-size:16px;font-weight:500;line-height:1.4">{{ i.title }}</span>
+                        <span style="font-size:15px;color:var(--muted-fg);line-height:1.45">{{ i.where }}</span>
+                        <span style="font-size:15px;line-height:1.45">แก้: {{ i.fix }}</span>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ noIssues }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-size:16px;color:var(--muted-fg)">ไม่พบปัญหาที่ต้องแก้</span>
+                    </sc-if>
+                    <span style="font-size:15px;color:var(--muted-fg);margin-top:10px">{{ moreIssuesLabel }}</span>
+                  </div>
+
+                  <div style="display:flex;gap:10px;flex-wrap:wrap">
+                    <a href="{{ reportHref }}" target="_blank" rel="noreferrer" style="{{ reportLinkStyle }}">เปิดรายงานเต็ม</a>
+                    <a href="{{ reportDlHref }}" download="{{ reportDlName }}" style="{{ reportDlStyle }}" style-hover="background:var(--muted)">ดาวน์โหลดรายงาน</a>
+                  </div>
+                </div>
+              </sc-if>
             </div>
           </div>
+
+          <sc-if value="{{ hasHistory }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div style="padding:14px 20px;border-bottom:1px solid var(--border)">
+                <div style="font-size:18px;font-weight:500">{{ historyTitle }}</div>
+                <div style="font-size:15px;color:var(--muted-fg)">แสดง 20 รอบล่าสุด</div>
+              </div>
+              <sc-for list="{{ historyRows }}" as="h" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border-soft)">
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.url }}</div>
+                    <div style="font-size:15px;color:var(--muted-fg)">{{ h.meta }}</div>
+                  </div>
+                  <span style="{{ h.scoreStyle }}">{{ h.scoreLabel }}</span>
+                  <button onClick="{{ h.open }}" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:34px;line-height:1;margin:0;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;flex:none" style-hover="background:var(--muted)">ดูผล</button>
+                  <a href="{{ h.dlHref }}" download="{{ h.dlName }}" onClick="{{ h.dl }}" aria-label="ดาวน์โหลดรายงาน" style="{{ h.dlStyle }}" style-hover="background:var(--muted)">ดาวน์โหลด</a>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
         </div>
       </sc-if>
 
@@ -1263,14 +1511,6 @@ const STUBS = {
   resources:{zone:"Resources",title:"Resources",desc:"ที่อยู่ของ source และ docs",sections:[{title:"Repo & storybook",body:"gitlab.sellsuki.com/sellsuki/share/sellsuki-components · npm run storybook → :6006 (storybook-static/ build ไว้แล้ว)"},{title:"Docs ใน repo",body:"README.md · DESIGN.md · MIGRATION.md · CHANGELOG.md"}]}
 };
 
-const RULES = [
-  {id:"states", name:"6-states coverage", pass:"ครบทั้ง 6 state", fail:"ขาด empty และ disabled"},
-  {id:"a11y", name:"Accessibility", pass:"contrast, focus ring, keyboard ผ่าน", fail:"ปุ่ม icon-only ไม่มี aria-label"},
-  {id:"token", name:"Token-only styling", pass:"ไม่พบค่า hardcode", fail:"พบ hex 3 จุดที่ไม่ได้มาจาก token"},
-  {id:"tags", name:"ใช้ tag ที่มีจริงใน package", pass:"ทุก element เป็น ssk-* ที่ export จาก main.ts", fail:"พบ 2 tag ที่ไม่มีใน 0.27.1-beta.1"},
-  {id:"handoff", name:"Handoff shippable", pass:"spec, token, code sample ครบ", fail:"ยังไม่ระบุ props ที่ override"}
-];
-
 class Component extends DCLogic {
   state = {
     page:"overview", theme:"light", track:"Product", role:"UXUI", version:"2.0",
@@ -1278,8 +1518,11 @@ class Component extends DCLogic {
     foundationTab:"color", detailId:"ssk-button", previewState:"ready", codeVersion:"2.0",
     collapsedZones:{},
     menuOpen:null, narrow: typeof window!=="undefined" && window.innerWidth < 1060,
-    paletteOpen:false, paletteQuery:"", checkInput:"", checkPhase:"idle", checkProgress:0,
-    checkInvalid:false, toast:null,
+    paletteOpen:false, paletteQuery:"", toast:null,
+    checkUrl:"", checkScope:"all", checkAi:true, checkType:"", checkInvalid:false, checkError:"",
+    ciColorsText:"", ciFonts:"", ciNote:"",
+    checkJob:null, checkHistory:[], engine:null, engineState:"checking", now:0,
+    pf:null, shown:0, tipIdx:0, revealed:true, showLog:false,
     sbId:"ssk-button", sbVariant:"solid", sbSize:"md", sbState:"default"
   };
 
@@ -1291,8 +1534,10 @@ class Component extends DCLogic {
     window.addEventListener("keydown", this._key);
     this._resize = ()=>{ const n = window.innerWidth < 1060; if(n !== this.state.narrow) this.setState({narrow:n, menuOpen:null}); };
     window.addEventListener("resize", this._resize);
+    if(this.cloud.justLoggedIn) this.go("design-check");
+    this.checkEngine();
   }
-  componentWillUnmount(){ clearTimeout(this._t); window.removeEventListener("keydown", this._key); window.removeEventListener("resize", this._resize); }
+  componentWillUnmount(){ clearTimeout(this._t); clearInterval(this._poll); clearInterval(this._anim); clearTimeout(this._pfT); window.removeEventListener("keydown", this._key); window.removeEventListener("resize", this._resize); }
 
   toast(msg, tone){ clearTimeout(this._toast); this.setState({toast:{msg,tone}}); this._toast = setTimeout(()=>this.setState({toast:null}), 2200); }
 
@@ -1307,7 +1552,7 @@ class Component extends DCLogic {
       assets:"font, logo, icon set พร้อมใช้", skills:"skill ที่ทีมและ agent เรียกใช้",
       "design-system":"เวอร์ชันและ release note", components:"ssk-* ทั้งหมดพร้อม props จริง",
       storybook:"ลอง variant, size, state", patterns:"flow ที่ใช้ซ้ำได้",
-      "design-check":"6 gate ก่อน handoff", resources:"repo, storybook, docs"
+      "design-check":"ตรวจเว็บจาก URL /100", resources:"repo, storybook, docs"
     };
     const soon = ["principles","process","design-system","patterns","resources"];
     const mk = (label, page) => ({
@@ -1440,17 +1685,351 @@ class Component extends DCLogic {
     );
   }
 
-  runCheck = () => {
-    if(this.state.checkInput.trim().length < 3){ this.setState({checkInvalid:true, checkPhase:"idle"}); return; }
-    this.setState({checkInvalid:false, checkPhase:"running", checkProgress:12});
-    clearInterval(this._ci);
-    this._ci = setInterval(()=>{
-      this.setState(s=>{
-        const n = s.checkProgress + 14;
-        if(n >= 100){ clearInterval(this._ci); return {checkProgress:100, checkPhase:"done"}; }
-        return {checkProgress:n};
+  // ---- Design check: คุยกับ local engine (local-check/server.mjs) ที่เสิร์ฟหน้านี้ ----
+  // เปิดจาก localhost:4545 = ตรวจในเครื่อง · เปิดจากที่อื่น (Vercel) = ตรวจผ่าน Cloudflare Worker แล้วให้คะแนนในเบราว์เซอร์
+  // ทดสอบโหมด cloud ในเครื่อง: ?engine=cloud&worker=http://localhost:8787 (worker= รับเฉพาะ localhost กันลิงก์หลอกส่งข้อมูลออกไปที่อื่น)
+  cloud = (()=>{
+    const q = new URLSearchParams(location.search);
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port==="4545";
+    const w = q.get("worker") || "";
+    // กลับมาจาก Google login: Worker ส่ง token มาทาง #dc_token= — เก็บใน sessionStorage แล้วลบออกจาก URL ทันที
+    let justLoggedIn = false;
+    const hm = location.hash.match(/(?:^#|&)dc_token=([\w.-]+)/);
+    if(hm){
+      try { sessionStorage.setItem("dc_token", hm[1]); justLoggedIn = true; } catch(e){}
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    return {
+      justLoggedIn,
+      on: q.get("engine")==="cloud" || (!local && q.get("engine")!=="local"),
+      worker: /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(w) ? w : "https://design-check.krittiya-won.workers.dev",
+      jobs: {}, reports: {}, core: null
+    };
+  })();
+
+  api(path, opts){
+    if(this.cloud.on) return this.cloudApi(path, opts||{});
+    return fetch("/api"+path, Object.assign({headers:{"content-type":"application/json"}}, opts||{}))
+      .then(r=>r.json().then(j=>{ if(!r.ok) throw new Error(j.error || ("HTTP "+r.status)); return j; }));
+  }
+
+  wapi(path, opts){
+    const o = Object.assign({}, opts||{});
+    o.headers = Object.assign({"content-type":"application/json"}, o.headers||{});
+    const tok = this.token();
+    if(tok) o.headers.authorization = "Bearer "+tok;
+    return fetch(this.cloud.worker+path, o)
+      .then(r=>r.json().catch(()=>({})).then(j=>{
+        if(r.status===401){ this.signOut(true); const e = new Error("เซสชันหมดอายุ — เข้าสู่ระบบอีกครั้ง"); e.code = "auth"; throw e; }
+        if(!r.ok){ const e = new Error(j.error || ("HTTP "+r.status)); e.code = j.code; throw e; }
+        return j;
+      }));
+  }
+
+  token(){ try { return sessionStorage.getItem("dc_token") || ""; } catch(e){ return ""; } }
+
+  // ลิงก์เข้าสู่ระบบ: ไปที่ Worker → Google → กลับมาหน้านี้พร้อม token
+  loginHref(){ return this.cloud.worker+"/auth/login?return="+encodeURIComponent(location.origin+location.pathname+location.search); }
+
+  signOut = (expired) => {
+    try { sessionStorage.removeItem("dc_token"); } catch(e){}
+    const running = Object.values(this.cloud.jobs).find(j=>j.status==="running");
+    if(running && running.abort) running.abort();
+    this.cloud.jobs = {};
+    Object.values(this.cloud.reports).forEach(r=>URL.revokeObjectURL(r.url));
+    this.cloud.reports = {};
+    clearInterval(this._poll); clearInterval(this._anim);
+    this.setState(st=>({engine: st.engine ? Object.assign({}, st.engine, {auth:null}) : st.engine, checkHistory:[], checkJob:null, pf:null}));
+    if(expired!==true) this.toast("ออกจากระบบแล้ว", "success");
+  }
+
+  rulesCore(){
+    return this.cloud.core || (this.cloud.core = import(/* @vite-ignore */ this.cloud.worker+"/lib/rules-core.mjs").catch(e=>{ this.cloud.core = null; throw e; }));
+  }
+
+  // ขั้นตอนบนหน้าจอ — Worker วัดทั้งหมดในคำขอเดียว จึงเลื่อนขั้นตามเวลาที่คาดไว้จนกว่าผลจะกลับมา
+  CLOUD_STAGES = ["เปิดหน้าเว็บ","วัดหน้าจอมือถือ 375px","วัดหน้าจอแท็บเล็ต 768px","วัดหน้าจอเดสก์ท็อป 1440 และ 1920px","เช็คลิงก์ และให้ AI ตรวจข้อที่ต้องใช้วิจารณญาณ","ให้คะแนนตามเกณฑ์ UX, UI และ Tech","เขียนรายงาน"];
+  CLOUD_EXPECT = [4, 6, 4, 7, 9];
+  CLOUD_FLOOR = [2, 8, 28, 46, 70, 90, 96, 100];
+  CLOUD_LIVE = [["กำลังเปิดหน้าเว็บ","บน Cloudflare Browser Run"],["กำลังวัดหน้าจอมือถือ","375px ตัวอักษร ปุ่ม contrast"],["กำลังวัดหน้าจอแท็บเล็ต","768px"],["กำลังวัดหน้าจอเดสก์ท็อป","1440 และ 1920px กด Tab ทดสอบคีย์บอร์ด"],["กำลังเช็คลิงก์ และให้ AI ตรวจ","สุ่มเปิดลิงก์ภายใน, robots.txt, sitemap และ Gemini อ่านเนื้อหากับ screenshot"],["กำลังให้คะแนน","UX1–UX4, UI1–UI3 และ T1"],["กำลังเขียนรายงาน","ปัญหาที่ต้องแก้ และข้อที่ผ่านแล้ว"]];
+
+  cloudView(j){
+    const C = this;
+    let stage = j.stage, progress;
+    if(j.status==="running" && j.probing){
+      // ระหว่างรอ Worker: เดาขั้นจากเวลาที่ผ่านไป ไม่เกินขั้นเช็คลิงก์
+      let sec = (Date.now()-j.startedAt)/1000; stage = 0;
+      while(stage < 4 && sec > C.CLOUD_EXPECT[stage]){ sec -= C.CLOUD_EXPECT[stage]; stage++; }
+      const span = C.CLOUD_FLOOR[stage+1]-C.CLOUD_FLOOR[stage];
+      progress = Math.round(C.CLOUD_FLOOR[stage] + span*0.9*(1-Math.exp(-sec/C.CLOUD_EXPECT[stage])));
+    } else progress = j.status==="done" ? 100 : j.status==="running" ? C.CLOUD_FLOOR[stage] : (j.progressAtStop||0);
+    const live = C.CLOUD_LIVE[Math.min(stage, C.CLOUD_LIVE.length-1)];
+    return Object.assign({}, j, {
+      progress, live: j.status==="running" ? {title:live[0], detail:live[1]} : j.live,
+      stages: C.CLOUD_STAGES.map((label,i)=>({label, sec:null,
+        status: j.status==="done" || i < stage ? "done" : i===stage ? (j.status==="running" ? "running" : "error") : "pending"}))
+    });
+  }
+
+  cloudFail(j, e){
+    const v = this.cloudView(j);
+    Object.assign(j, {status:"error", probing:false, finishedAt:Date.now(), progressAtStop:v.progress, stage:v.stages.findIndex(s=>s.status==="running"),
+      error: e.message || "ตรวจไม่สำเร็จ", errorCode: e.code==="quota" ? "quota" : e.code==="auth" ? "auth" : e.code==="bad_url" ? "unreachable" : (e.code || "internal")});
+    if(j.stage < 0) j.stage = 0;
+  }
+
+  reportName(url, at){
+    let host = "web"; try { host = new URL(url).host.replace(/[^\w.-]/g,"_"); } catch(e){}
+    const d = new Date(at||Date.now()), p = n=>String(n).padStart(2,"0");
+    return "design-check_"+host+"_"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+".html";
+  }
+
+  // สร้างรายงานไฟล์เดียว (ฝังภาพ) เป็น blob URL — ใช้ได้ทั้งเปิดดูและดาวน์โหลด
+  cloudReport(id, R, result, shots, url, at){
+    const imgs = [375,1440].filter(w=>shots && shots[w]).map(w=>({w, src:"data:image/jpeg;base64,"+shots[w]}));
+    const html = R.renderReport(result, {shots:imgs, engine:"cloud"});
+    if(this.cloud.reports[id]) URL.revokeObjectURL(this.cloud.reports[id].url);
+    const rep = {url:URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"})), name:this.reportName(url, at)};
+    this.cloud.reports[id] = rep;
+    return rep;
+  }
+
+  cloudStart(body){
+    const id = "c"+Date.now().toString(36);
+    const j = {id, url:body.url, track:"Project", type:body.type || "G", scope:body.scope || "all", mode:"rule", ci:body.ci,
+      status:"running", probing:true, startedAt:Date.now(), finishedAt:null, stage:0, title:"", measure:null,
+      log:[], result:null, reportUrl:null, error:null, errorCode:null};
+    this.cloud.jobs[id] = j;
+    const ctl = new AbortController(); j.abort = ()=>ctl.abort();
+    const ci = body.ci && (body.ci.colors.length || body.ci.fonts.length) ? body.ci : null;
+    Promise.all([
+      this.wapi("/api/probe", {method:"POST", body:JSON.stringify({url:body.url, type:body.type, scope:body.scope, ai:body.ai!==false}), signal:ctl.signal}),
+      this.rulesCore()
+    ]).then(([w, R])=>{
+      if(j.status!=="running") return;
+      j.probing = false; j.workerId = w.id; j.title = w.title || ""; j.url = w.url;
+      (w.steps||[]).forEach(m=>j.log.push({t:Date.now(), msg:m}));
+      j.log.push({t:Date.now(), msg:"เช็คลิงก์ "+w.net.links.length+" ลิงก์ เสีย "+w.net.links.filter(l=>l.broken).length});
+      j.stage = 5;
+      const ex = w.extras || {};
+      const checks = R.evaluate({type:w.type, probes:w.probes, extras:ex, net:w.net, ci});
+      const result = R.score({checks, type:w.type, track:"Project", url:w.url, title:w.title, palette:R.analyzePalette((ex["1440"]||ex["375"]||{}).palette), card:"", ci, scope:w.scope, ai:w.ai});
+      if(w.ai) j.log.push({t:Date.now(), msg: result.ai ? result.ai.note : "ไม่ได้ใช้ AI"});
+      if(w.ai && ["quota","error"].includes(w.ai.status)) this.toast(result.ai.note, "error");
+      j.stage = 6;
+      const rep = this.cloudReport(j.id, R, result, w.shots, w.url, j.startedAt);
+      this.cloud.reports[w.id] = rep;
+      j.result = result; j.reportUrl = rep.url; j.status = "done"; j.finishedAt = Date.now(); j.stage = 7;
+      j.log.push({t:Date.now(), msg:"ตรวจเสร็จ "+result.total+" / 100"});
+      // เก็บคะแนนไว้ในประวัติ (ไม่สำเร็จก็ไม่กระทบผลที่แสดงอยู่)
+      this.wapi("/api/runs/"+w.id+"/result", {method:"POST", body:JSON.stringify({total:result.total, verdict:result.verdict, result})})
+        .then(()=>this.loadHistory()).catch(()=>{});
+    }).catch(e=>{
+      if(j.status!=="running") return;
+      if(e.name==="AbortError") e = Object.assign(new Error("ยกเลิกการตรวจแล้ว"), {code:"cancelled"});
+      else if(e instanceof TypeError) e = Object.assign(new Error("เชื่อมต่อระบบตรวจไม่ได้ — ลองใหม่อีกครั้ง"), {code:"unreachable"});
+      this.cloudFail(j, e);
+    });
+    return this.cloudView(j);
+  }
+
+  // เปิดรอบเก่าจากประวัติ: ดึงผล + ภาพจาก Worker แล้วสร้างรายงานใหม่ในเบราว์เซอร์
+  cloudOpen(id){
+    if(this.cloud.jobs[id]) return Promise.resolve(this.cloudView(this.cloud.jobs[id]));
+    return Promise.all([this.wapi("/api/runs/"+id), this.rulesCore()]).then(([r, R])=>{
+      const j = {id, workerId:id, url:r.url, track:"Project", type:r.type, scope:r.scope, mode:"rule", title:"", measure:null, log:[],
+        startedAt:r.created_at, finishedAt:r.created_at + (r.probe_ms||0), stage:0, result:null, reportUrl:null, error:null, errorCode:null};
+      if(r.status==="done" && r.result){
+        const rep = this.cloudReport(id, R, r.result, r.shots, r.url, r.created_at);
+        Object.assign(j, {status:"done", stage:7, result:r.result, reportUrl:rep.url});
+      } else Object.assign(j, {status:"error", errorCode:"internal", error: r.error || (r.status==="probed" ? "รอบนี้วัดเสร็จแต่ไม่ได้บันทึกคะแนน — ตรวจใหม่อีกครั้ง" : "ตรวจไม่สำเร็จ")});
+      this.cloud.jobs[id] = j;
+      return this.cloudView(j);
+    });
+  }
+
+  cloudApi(path, opts){
+    const m = path.match(/^\/check\/([\w-]+)$/);
+    const method = (opts.method||"GET").toUpperCase();
+    if(path==="/health") return this.wapi("/api/health").then(h=>
+      (this.token() ? this.wapi("/api/me").catch(()=>null) : Promise.resolve(null)).then(me=>Object.assign({}, h, {skill:true, playwright:true, auth:me,
+        busy:Object.values(this.cloud.jobs).some(j=>j.status==="running")})));
+    if(!this.token()) return Promise.reject(Object.assign(new Error("ต้องเข้าสู่ระบบก่อน"), {code:"auth"}));
+    if(path==="/runs") return this.wapi("/api/runs").then(r=>(r.runs||[]).map(x=>({id:x.id, url:x.url, track:"Project", type:x.type, scope:x.scope||"all",
+      status: x.status==="done" ? "done" : x.status==="probing" && Date.now()-x.created_at < 120000 ? "running" : "error",
+      startedAt:x.created_at, total:x.total, verdict:x.verdict, reportUrl: x.status==="done" ? "cloud" : null})).filter(x=>x.status!=="running"));
+    if(path.startsWith("/preflight?")) return this.wapi("/api"+path);
+    if(path==="/check" && method==="POST") return Promise.resolve(this.cloudStart(JSON.parse(opts.body)));
+    if(m && method==="DELETE"){ const j = this.cloud.jobs[m[1]]; if(j && j.status==="running" && j.abort) j.abort(); return Promise.resolve({ok:true}); }
+    if(m) return this.cloudOpen(m[1]);
+    return Promise.reject(new Error("ไม่รองรับ"));
+  }
+
+  // ดาวน์โหลดรายงานจากประวัติ (โหมด cloud): สร้างรายงานก่อนถ้ายังไม่เคยเปิด
+  cloudDownload = (id, e) => {
+    const rep = this.cloud.reports[id];
+    if(rep) return;
+    if(e && e.preventDefault) e.preventDefault();
+    this.cloudOpen(id).then(()=>{
+      const r = this.cloud.reports[id];
+      if(!r) return;
+      const a = document.createElement("a"); a.href = r.url; a.download = r.name; document.body.appendChild(a); a.click(); a.remove();
+      this.forceUpdate && this.forceUpdate();
+    }).catch(err=>this.toast(err.message, "error"));
+  };
+
+  checkEngine = () => {
+    this.setState({engineState:"checking"});
+    return this.api("/health")
+      .then(h=>{ this.setState({engine:h, engineState:"online"}); this.loadHistory(); return h; })
+      .catch(()=>{ this.setState({engine:null, engineState:"offline"}); return null; });
+  };
+
+  loadHistory = () => {
+    this.api("/runs").then(rows=>{
+      this.setState({checkHistory:rows});
+      const live = rows.find(r=>r.status==="running");
+      if(live && !this.state.checkJob) this.openRun(live.id);
+    }).catch(()=>{});
+  };
+
+  openRun = (id) => {
+    this.api("/check/"+id).then(j=>{
+      this.setState({checkJob:j, now:Date.now(), shown:j.status==="running" ? j.progress : 100, revealed:true, showLog:false});
+      if(j.status==="running") this.pollJob(j.id);
+    }).catch(e=>this.toast(e.message, "error"));
+  };
+
+  // จังหวะแบบ SEEN Score: ตัวเลข % ไหลขึ้นทีละนิดทุก 400ms ตาม progress จริงจาก engine, tip สลับทุก 6 วิ
+  pollJob(id){
+    clearInterval(this._poll); clearInterval(this._anim);
+    let ticks = 0;
+    this._anim = setInterval(()=>{
+      ticks++;
+      this.setState(st=>{
+        const target = st.checkJob ? st.checkJob.progress : 0, gap = target - st.shown;
+        const next = gap > 0 ? st.shown + (gap > 10 ? 3 : 1) : st.shown;
+        return {shown:next, now:Date.now(), tipIdx: ticks % 15 === 0 ? st.tipIdx + 1 : st.tipIdx};
       });
-    }, 220);
+    }, 400);
+    this._poll = setInterval(()=>{
+      this.api("/check/"+id).then(j=>{
+        if(j.status==="running"){ this.setState({checkJob:j}); return; }
+        clearInterval(this._poll); clearInterval(this._anim);
+        if(j.status==="done"){
+          // เต็ม 100% ติ๊กครบทุกขั้น ค้างไว้ครู่หนึ่งแล้วค่อยเผยผล
+          this.setState({checkJob:j, shown:100, revealed:false, now:Date.now()});
+          setTimeout(()=>this.setState({revealed:true}), 700);
+        } else this.setState({checkJob:j, now:Date.now()});
+        this.loadHistory();
+      }).catch(()=>{});
+    }, 1500);
+  }
+
+  // วาง URL แล้วเปิดเว็บเช็คก่อนทันที (เหมือน SEEN) พร้อมเดาประเภทเว็บ
+  preflightSoon(raw){
+    clearTimeout(this._pfT);
+    let url = raw.trim();
+    if(url && !/^https?:\/\//i.test(url)) url = "https://"+url;
+    let ok = false; try { const u = new URL(url); ok = u.hostname.includes(".") || u.hostname==="localhost"; } catch(e){}
+    if(!ok || this.state.engineState!=="online"){ this.setState({pf:null}); return; }
+    this._pfT = setTimeout(()=>{
+      this.setState({pf:{state:"checking", url}});
+      this.api("/preflight?url="+encodeURIComponent(url)).then(pf=>{
+        if(!this.state.pf || this.state.pf.url!==url) return;
+        if(pf.ok){
+          const patch = {pf:Object.assign({state:"ok", url}, pf)};
+          this.setState(patch);
+        } else this.setState({pf:{state:"fail", url, error:pf.error}});
+      }).catch(e=>this.setState({pf:{state:"fail", url, error:e.message}}));
+    }, 700);
+  }
+
+  runCheck = (again) => {
+    let raw = (typeof again==="string" ? again : this.state.checkUrl).trim();
+    if(raw && !/^https?:\/\//i.test(raw)) raw = "https://"+raw;
+    let ok = false;
+    try { const u = new URL(raw); ok = /^https?:$/.test(u.protocol) && (u.hostname.includes(".") || u.hostname==="localhost"); } catch(e){}
+    if(!ok){ this.setState({checkInvalid:true, checkError:"URL ไม่ถูกต้อง — ใส่แบบ https://example.com"}); return; }
+    this.setState({checkUrl:raw, checkInvalid:false, checkError:""});
+    // เช็ค engine สดทุกครั้งที่กด — เผื่อเพิ่งเปิด server หรือเพิ่งติดตั้ง playwright
+    this.checkEngine().then(h=>{
+      const why = !h ? "ยังไม่ได้เชื่อม local engine — เปิด server ด้วย node local-check/server.mjs แล้วเข้าหน้านี้ผ่าน http://localhost:4545"
+        : this.cloud.on && !h.auth ? "ต้องเข้าสู่ระบบด้วยบัญชี @sellsuki.com ก่อน — กดปุ่มเข้าสู่ระบบด้านบน"
+        : !h.skill ? "ไม่พบ skill web-quality-review ในโปรเจกต์นี้"
+        : !h.playwright ? "ยังไม่ได้ติดตั้ง playwright — รัน pip3 install playwright && python3 -m playwright install chromium"
+        : h.busy ? "มีการตรวจอื่นกำลังรันอยู่ — รอให้เสร็จก่อน" : "";
+      if(why){ this.setState({checkInvalid:true, checkError:why}); return; }
+      this.startCheck(raw);
+    });
+  };
+
+  // ดึงสี hex / rgb() จากข้อความ (พิมพ์เอง · CSS variables · tokens JSON)
+  parseHexes(text){
+    const out = [];
+    String(text||"").replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi, (m, h)=>{ out.push("#"+(h.length===3 ? h.split("").map(c=>c+c).join("") : h).toLowerCase()); return m; })
+      .replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/gi, (m, r, g, b)=>{ out.push("#"+[r,g,b].map(v=>Math.min(255,+v).toString(16).padStart(2,"0")).join("")); return m; });
+    return [...new Set(out)].slice(0, 30);
+  }
+  parseFonts(text){ return [...new Set(String(text||"").split(/[,\n]/).map(f=>f.replace(/["']/g,"").trim()).filter(Boolean))].slice(0, 10); }
+  // อัปโหลดไฟล์ CI: รูป → ดึงสีเด่น · CSS/JSON/ข้อความ → ดึง hex และ font-family · PDF ยังอ่านไม่ได้
+  onCiFile = (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if(!f) return;
+    const add = (hexes, fonts, note) => this.setState(st=>({
+      ciColorsText: [st.ciColorsText.trim(), ...hexes.filter(h=>!this.parseHexes(st.ciColorsText).includes(h))].filter(Boolean).join(", "),
+      ciFonts: fonts.length ? [...new Set([...this.parseFonts(st.ciFonts), ...fonts])].join(", ") : st.ciFonts,
+      ciNote: note
+    }));
+    if(/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)){ this.setState({ciNote:"ยังอ่านไฟล์ PDF ไม่ได้ — พิมพ์ hex และชื่อฟอนต์จาก brand guide แทน หรือแคปหน้าที่มีสีมาอัปเป็นรูป"}); return; }
+    if(/^image\//.test(f.type)){
+      const url = URL.createObjectURL(f), img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas"), n = 96;
+        c.width = n; c.height = n;
+        const ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, n, n);
+        const px = ctx.getImageData(0, 0, n, n).data, bins = {};
+        for(let i=0;i<px.length;i+=4){
+          if(px[i+3] < 200) continue;
+          const [r,g,b] = [px[i],px[i+1],px[i+2]];
+          const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+          if(mx - mn < 24) continue; // ข้ามขาว เทา ดำ
+          const k = (r>>4)+","+(g>>4)+","+(b>>4);
+          (bins[k] = bins[k] || {n:0,r:0,g:0,b:0}); bins[k].n++; bins[k].r+=r; bins[k].g+=g; bins[k].b+=b;
+        }
+        const picks = [];
+        Object.values(bins).sort((a,b)=>b.n-a.n).forEach(x=>{
+          const rgb = [x.r/x.n, x.g/x.n, x.b/x.n].map(Math.round);
+          if(picks.length < 6 && x.n >= 8 && picks.every(p=>Math.hypot(p[0]-rgb[0],p[1]-rgb[1],p[2]-rgb[2]) > 60)) picks.push(rgb);
+        });
+        URL.revokeObjectURL(url);
+        const hexes = picks.map(p=>"#"+p.map(v=>v.toString(16).padStart(2,"0")).join(""));
+        add(hexes, [], hexes.length ? `ดึงสีเด่นจากรูปได้ ${hexes.length} สี — ตรวจและลบสีที่ไม่ใช่ CI ออกได้ในช่องด้านบน` : "ไม่พบสีเด่นในรูป (รูปมีแต่ขาว เทา ดำ)");
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); this.setState({ciNote:"เปิดรูปไม่ได้"}); };
+      img.src = url;
+      return;
+    }
+    f.text().then(t=>{
+      const hexes = this.parseHexes(t);
+      const fonts = [];
+      t.replace(/font-?family["']?\s*[:=]\s*["']?([^;}{\n"']+)/gi, (m, v)=>{ const first = v.split(",")[0].replace(/["']/g,"").trim(); if(first && !/^var\(/.test(first)) fonts.push(first); return m; });
+      add(hexes, [...new Set(fonts)].slice(0, 5), `อ่าน ${f.name} ได้ ${hexes.length} สี${fonts.length ? ` และ ${new Set(fonts).size} ฟอนต์` : ""}`);
+    }).catch(()=>this.setState({ciNote:"อ่านไฟล์ไม่ได้"}));
+  };
+
+  startCheck = (raw) => {
+    const s = this.state;
+    const ci = {colors:this.parseHexes(s.ciColorsText), fonts:this.parseFonts(s.ciFonts)};
+    this.api("/check", {method:"POST", body:JSON.stringify({url:raw, track:"Project", type:s.checkType || undefined, scope:s.checkScope, ai:s.checkAi, ci})})
+      .then(j=>{ this.setState({checkJob:j, now:Date.now(), shown:2, tipIdx:0, revealed:true, showLog:false}); this.pollJob(j.id); this.loadHistory(); })
+      .catch(e=>this.setState({checkInvalid:true, checkError:e.message}));
+  };
+
+  cancelCheck = () => {
+    const j = this.state.checkJob;
+    if(j) this.api("/check/"+j.id, {method:"DELETE"}).then(()=>this.openRun(j.id)).catch(()=>{});
   };
 
   renderVals(){
@@ -1471,7 +2050,7 @@ class Component extends DCLogic {
       s.sbState==="disabled" ? "opacity:0.5;cursor:not-allowed;" :
       s.sbState==="error" ? "background:var(--rose-50);color:var(--rose-600);border-color:var(--rose-400);" :
       s.sbState==="success" ? "background:var(--emerald-50);color:var(--emerald-600);border-color:var(--emerald-400);" : "";
-    const blocked = isProject && buildPages.includes(s.page);
+    const blocked = isProject && buildPages.includes(s.page) && s.page!=="design-check";
     const stub = STUBS[s.page];
     const detail = COMPONENTS.find(c=>c.id===s.detailId) || COMPONENTS[0];
     const comps = this.filteredComponents();
@@ -1510,19 +2089,51 @@ class Component extends DCLogic {
     const code2 = "<!-- Lit custom element · 0.27.1-beta.1 -->\n<"+detail.id+" size=\"md\">\n  สร้างออเดอร์\n</"+detail.id+">";
     const code1 = "import '@sellsuki-org/sellsuki-components';\nimport '@sellsuki-org/sellsuki-components/style.css';\n\n// "+detail.file+"\nimport { "+detail.name.replace(/\s/g,"")+" } from '@sellsuki-org/sellsuki-components';";
 
-    const ruleRows = s.checkPhase==="done" ? RULES.map((r,i)=>{
-      const na = isProject && r.id==="translate";
-      const failed = i===1 || i===3;
-      const result = na ? "n/a" : failed ? "fail" : "pass";
-      return {
-        name:r.name, result, detail: na ? "rule นี้ไม่ใช้กับ track Project" : failed ? r.fail : r.pass,
-        rowStyle:"display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border-soft);"+(na?"opacity:0.5":""),
-        iconStyle:"width:6px;height:6px;flex:none;margin-top:12px;border-radius:9999px;background:"+(na?"var(--gray-400)":failed?"var(--rose-600)":"var(--emerald-600)"),
-        badgeStyle:this.badge(na?"muted":failed?"deprecated":"stable")
-      };
-    }) : [];
+    const job = s.checkJob, eng = s.engine;
+    const res = job && job.status==="done" && job.result ? job.result : null;
+    const checkRunning = !!job && job.status==="running";
+    const bandOf = v => v==null ? "na" : v>=90 ? "good" : v>=50 ? "avg" : "poor";
+    const bandColor = b => ({good:"var(--emerald-600)", avg:"var(--amber-600)", poor:"var(--rose-600)"}[b] || "var(--gray-400)");
+    const bandTone = b => ({good:"stable", avg:"preview", poor:"deprecated"}[b] || "muted");
+    const ring = (v, size) => "width:"+size+"px;height:"+size+"px;flex:none;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:conic-gradient("+bandColor(bandOf(v))+" "+(v==null?0:v)+"%, var(--muted) 0)";
+    const fmtN = n => String(Math.round(n*10)/10);
+    const fmtTime = ms => { const t = Math.max(0, Math.round(ms/1000)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); };
+    const hostOf = u => { try { return new URL(u).host; } catch(e){ return u || ""; } };
+    const seg = on => "height:32px;padding:0 14px;border:none;border-radius:6px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;"+(on ? "background:var(--card);color:var(--foreground);box-shadow:var(--elevation-sm)" : "background:transparent;color:var(--muted-fg)");
+    const SEV = {blocker:["Blocker","deprecated"], high:["High","deprecated"], medium:["Medium","preview"], low:["Low","muted"]};
+    const GRP = {ux:"UX", ui:"UI", tech:"Tech"};
+    const WEB_TYPES = [["A","🅐 Information","มาอ่านเป็นหลัก — เว็บบริษัท, landing, บทความ"],["B","🅑 E-Commerce","มีตะกร้า / ชำระเงิน"],["C","🅒 Web Application","มีล็อกอิน, CRUD, ฟอร์มหลายขั้น"]];
+    const revealing = !!job && job.status==="done" && !s.revealed;
+    const elapsedSec = job ? Math.round(((job.finishedAt || Math.max(s.now, job.startedAt)) - job.startedAt)/1000) : 0;
+    const TIPS = [
+      "ปุ่มและลิงก์บนมือถือควรกดได้ขนาดอย่างน้อย 44 × 44px",
+      "ข้อความทั่วไปต้องมี contrast อย่างน้อย 4.5 : 1 ตาม WCAG AA",
+      "ทุกหน้าจอควรมีครบ 6 states — Default, Loading, Empty, Error, Success, Disabled",
+      "งานที่ทำด้วย AI มักมีตัวเลขหรือรีวิวที่แต่งขึ้นเอง ทุกตัวเลขต้องมีที่มา",
+      "เนื้อหาหลักควรใช้ตัวอักษร 16px ขึ้นไป และระยะบรรทัดอย่างน้อย 1.5",
+      "Layout มือถือควรจัดใหม่จริง ไม่ใช่แค่ย่อหน้าจอเดสก์ท็อปลงมา",
+      "og:image, canonical และ favicon ทำให้ลิงก์ที่แชร์ดูน่าเชื่อถือ",
+      "สีและฟอนต์ควรมาจาก token ของ Design System ไม่ hardcode ทีละจุด"
+    ];
+    const meas = job && job.measure;
+    const pf = s.pf;
+    const cats = res && Array.isArray(res.categories) ? res.categories : [];
+    const issues = res && Array.isArray(res.issues) ? res.issues : [];
+    const counts = (res && res.counts) || {};
+    const groupsById = {}; ((res && res.groups) || []).forEach(g=>{ groupsById[g.id] = g; });
 
-    const passCount = ruleRows.filter(r=>r.result==="pass").length;
+    const cloud = this.cloud.on;
+    let engineTitle = cloud ? "กำลังเชื่อมระบบตรวจ…" : "กำลังเช็ค local engine…", engineDetail = "", engineTone = "muted";
+    if(cloud && s.engineState==="offline"){ engineTitle = "เชื่อมระบบตรวจไม่ได้"; engineDetail = "ระบบตรวจบน Cloudflare ไม่ตอบ — ลองกดเช็คอีกครั้ง ถ้ายังไม่ได้ให้แจ้งผู้ดูแลระบบ"; engineTone = "deprecated"; }
+    else if(cloud && s.engineState==="online" && !eng.auth){ engineTitle = "เข้าสู่ระบบก่อนใช้งาน"; engineTone = "preview"; engineDetail = "ใช้บัญชี Google ของบริษัท (@sellsuki.com) ระบบเก็บประวัติการตรวจแยกตามบัญชี"; }
+    else if(cloud && s.engineState==="online"){ engineTitle = "พร้อมตรวจ — "+eng.auth.email; engineTone = "stable"; engineDetail = "ตรวจตามเกณฑ์ web-quality-review บน Cloudflare + Gemini ช่วยตัดสินข้อที่ต้องใช้วิจารณญาณ (ปิดได้ในฟอร์ม) ไม่มีค่าใช้จ่าย โควตาฟรีวันละประมาณ 25 เว็บ"; }
+    else if(s.engineState==="offline"){ engineTitle = "ยังไม่ได้เชื่อม local engine"; engineDetail = "การตรวจรันในเครื่องคุณ — เปิด server ด้วยคำสั่งด้านล่าง แล้วเข้าหน้านี้ผ่าน http://localhost:4545"; engineTone = "preview"; }
+    else if(s.engineState==="online" && !eng.skill){ engineTitle = "ไม่พบ skill web-quality-review"; engineDetail = "clone skill ไว้ที่ .claude/skills/web-quality-review ของโปรเจกต์นี้"; engineTone = "deprecated"; }
+    else if(s.engineState==="online" && !eng.playwright){ engineTitle = "ยังไม่ได้ติดตั้ง playwright"; engineDetail = "รัน pip3 install playwright && python3 -m playwright install chromium แล้วกดเช็คอีกครั้ง"; engineTone = "deprecated"; }
+    else if(s.engineState==="online"){
+      engineTitle = "พร้อมตรวจ"; engineTone = "stable";
+      engineDetail = "ตรวจอัตโนมัติตามเกณฑ์ web-quality-review ไม่ใช้ AI ไม่ต้อง login ไม่มีค่าใช้จ่าย";
+    }
 
     return {
       theme:s.theme, track:s.track, role:s.role,
@@ -1575,7 +2186,7 @@ class Component extends DCLogic {
         {zone:"Components", title:"Patterns", tag:"ล่าสุด", tone:"brand", desc:"การประกอบ component เป็น flow ที่ใช้ซ้ำได้ — list page, form, empty state, filter bar", meta:"เพิ่ม 3 pattern รอบนี้", cta:"ดู Patterns", page:"patterns"},
         {zone:"Foundations", title:"Tokens", tag:"source of truth", tone:"muted", desc:"color, type, control-height และ radius ทั้งหมด อ่านตรงจาก theme file", meta:"200 custom properties", cta:"เปิด Tokens", page:"foundations"},
         {zone:"Components", title:"Storybook", tag:"playground", tone:"muted", desc:"ลองสลับ variant, size และ state ของแต่ละ component ก่อนหยิบไปใช้", meta:"props จาก @property จริง", cta:"เปิด Storybook", page:"storybook"},
-        {zone:"Components", title:"Design check", tag:"ก่อน handoff", tone:"stable", desc:"เช็ค 6 gate — token-only, 6 states, a11y, tag ที่มีจริงใน package", meta:"รันได้ทุก spec", cta:"รัน Design check", page:"design-check"}
+        {zone:"Components", title:"Design check", tag:"ก่อน handoff", tone:"stable", desc:"วาง URL ตรวจด้วย web-quality-review — คะแนน UX · UI · Technical เต็ม 100", meta:"รันในเครื่อง", cta:"ตรวจเว็บ", page:"design-check"}
       ].filter(c=>!(s.track==="Project" && c.zone==="Components")).map(c=>Object.assign({}, c, {
         go:()=>this.go(c.page),
         tagStyle:this.badge(c.tone),
@@ -1669,19 +2280,135 @@ class Component extends DCLogic {
       codeSample: s.codeVersion==="1.0" ? code1 : code2,
       copyCode:()=>this.toast("คัดลอกโค้ดแล้ว","success"),
 
-      checkInput:s.checkInput, checkInvalid:s.checkInvalid,
-      onCheckInput:(e)=>this.setState({checkInput:e.target.value, checkInvalid:false}),
-      checkInputStyle:"min-height:120px;padding:12px;background:var(--background);color:var(--foreground);border:1px solid "+(s.checkInvalid?"var(--rose-400)":"var(--border)")+";border-radius:6px;font-size:15px;font-family:inherit;resize:vertical;outline:none",
-      runCheck:this.runCheck,
-      resetCheck:()=>{ clearInterval(this._ci); this.setState({checkInput:"", checkPhase:"idle", checkProgress:0, checkInvalid:false}); },
-      runButtonLabel: s.checkPhase==="running" ? "กำลังตรวจ…" : "Run check",
-      runButtonStyle:"height:40px;padding:0 18px;border-radius:6px;border:none;font-size:15px;font-weight:600;font-family:inherit;"+
-        (s.checkPhase==="running" ? "background:var(--primary);color:var(--primary-fg);opacity:0.7;cursor:progress" : "background:var(--primary);color:var(--primary-fg);cursor:pointer"),
-      progressStyle:"height:100%;width:"+s.checkProgress+"%;background:var(--primary);transition:width 200ms",
-      checkStatusLabel: s.checkPhase==="idle" ? "idle — ยังไม่ได้รัน" : s.checkPhase==="running" ? "กำลังรัน 5 rule…" : "ตรวจเสร็จ "+passCount+"/"+ruleRows.length+" ผ่าน",
-      checkIdle:s.checkPhase!=="done", checkRules:ruleRows,
-      reportBadge: s.checkPhase==="done" ? (passCount===ruleRows.length ? "ผ่านทั้งหมด" : "ต้องแก้") : "ยังไม่มีรายงาน",
-      reportBadgeStyle: this.badge(s.checkPhase!=="done" ? "muted" : passCount===ruleRows.length ? "stable" : "deprecated"),
+      engineBarStyle:"display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px",
+      engineDotStyle:"width:10px;height:10px;flex:none;border-radius:9999px;background:"+({stable:"var(--emerald-600)", preview:"var(--amber-600)", deprecated:"var(--rose-600)"}[engineTone] || "var(--gray-400)"),
+      engineTitle, engineDetail, engineOffline: s.engineState==="offline" && !cloud,
+      checkIntro: "วาง URL แล้วกดตรวจ — เปิดเว็บจริง 4 ขนาดจอ แล้วให้คะแนน UX, UI และ Technical เต็ม 100 ตามเกณฑ์ web-quality-review แบบอัตโนมัติ "+(cloud ? "+ ให้ Gemini ช่วยตัดสินข้อที่ต้องใช้วิจารณญาณ ใช้บัญชี @sellsuki.com เข้าสู่ระบบ" : "ไม่ใช้ AI ไม่ต้อง login")+" ไม่มีค่าใช้จ่าย",
+      needLogin: cloud && s.engineState==="online" && !(eng && eng.auth),
+      signedIn: cloud && s.engineState==="online" && !!(eng && eng.auth),
+      loginHref: cloud ? this.loginHref() : "#",
+      signOut: ()=>this.signOut(),
+      refreshEngine:this.checkEngine,
+      checkUrl:s.checkUrl, checkInvalid:s.checkInvalid, checkError:s.checkError,
+      onCheckUrl:(e)=>{ this.setState({checkUrl:e.target.value, checkInvalid:false}); this.preflightSoon(e.target.value); },
+      onCheckKey:(e)=>{ if(e.key==="Enter" && !checkRunning) this.runCheck(); },
+      checkInputStyle:"height:44px;padding:0 12px;background:var(--background);color:var(--foreground);border:1px solid "+(s.checkInvalid?"var(--rose-400)":"var(--border)")+";border-radius:6px;font-size:16px;font-family:inherit;outline:none",
+      checkScopeOptions: [["all","ทั้งหมด"],["ux","UX"],["ui","UI"]].map(([id, label])=>({label, pick:()=>this.setState({checkScope:id}), style:seg(s.checkScope===id)})),
+      cloudMode: cloud,
+      checkAiOptions: [[true,"ใช้ AI"],[false,"ไม่ส่งให้ AI"]].map(([v, label])=>({label, pick:()=>this.setState({checkAi:v}), style:seg(s.checkAi===v)})),
+      checkAiHint: s.checkAi ? "Gemini ช่วยตัดสินข้อที่ต้องใช้วิจารณญาณ (เนื้อหา เมนู หน้าตา) จากข้อความและ screenshot ใช้ได้วันละ 10 ครั้งต่อคน ครบแล้วตรวจด้วยกฎอัตโนมัติอย่างเดียว" : "ตรวจด้วยกฎอัตโนมัติอย่างเดียว — ใช้กับเว็บลูกค้าที่ยังไม่เปิดตัว เพราะ AI แผนฟรีอาจนำข้อมูลไปปรับปรุงโมเดล",
+      checkScopeHint: {all:"ตรวจครบ UX, UI และ Technical — คำตัดสินเทียบเกณฑ์ส่งลูกค้า UAT", ux:"ตรวจเฉพาะ UX — เนื้อหา, เมนู, flow และ state ไม่นับ UI และ Technical", ui:"ตรวจเฉพาะ UI — สี, layout, responsive, ตัวอักษร ไม่นับ UX และ Technical"}[s.checkScope],
+      checkTypeHint: s.checkType ? "กดซ้ำเพื่อยกเลิก" : "ไม่เลือก = ใช้น้ำหนักคะแนนเฉลี่ยของทุกประเภท และข้ามชุดเช็กเฉพาะประเภท",
+      checkTypeOptions: WEB_TYPES.map(([id, name, hint])=>({
+        name, hint, pick:()=>this.setState(st=>({checkType: st.checkType===id ? "" : id})),
+        recLabel: pf && pf.state==="ok" && pf.guess && pf.guess.type===id ? "แนะนำ: "+pf.guess.reason : "",
+        recStyle: pf && pf.state==="ok" && pf.guess && pf.guess.type===id ? this.badge("brand") : "display:none",
+        style:"display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;text-align:left;border-radius:8px;font-family:inherit;cursor:pointer;color:var(--foreground);"+(s.checkType===id ? "background:var(--primary-soft);border:1px solid var(--primary)" : "background:var(--card);border:1px solid var(--border)")
+      })),
+      textareaStyle:"padding:10px 12px;background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:6px;font-size:16px;line-height:1.5;font-family:inherit;outline:none;resize:vertical",
+      isProjectCheck: true,
+      ciColorsText:s.ciColorsText, onCiColors:(e)=>this.setState({ciColorsText:e.target.value}),
+      ciChips: this.parseHexes(s.ciColorsText).map((hex,i)=>({hex: i===0 ? hex+" (หลัก)" : hex, dot:"width:20px;height:20px;border-radius:9999px;border:1px solid var(--border);background:"+hex})),
+      hasCiChips: this.parseHexes(s.ciColorsText).length>0,
+      ciFonts:s.ciFonts, onCiFonts:(e)=>this.setState({ciFonts:e.target.value}),
+      ciFontStyle:"height:44px;padding:0 12px;background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:6px;font-size:16px;font-family:inherit;outline:none",
+      onCiFile:this.onCiFile, ciNote:s.ciNote, hasCiNote:!!s.ciNote,
+      runCheck:()=>this.runCheck(), runDisabled: checkRunning || !s.checkUrl.trim(),
+      runButtonLabel: checkRunning ? "กำลังตรวจ…" : "ตรวจเว็บนี้",
+      runButtonStyle:"height:40px;padding:0 18px;border-radius:6px;border:none;font-size:15px;font-weight:600;font-family:inherit;background:var(--primary);color:var(--primary-fg);"+(checkRunning ? "opacity:0.7;cursor:progress" : !s.checkUrl.trim() ? "opacity:0.5;cursor:not-allowed" : "cursor:pointer"),
+      secondaryLabel: checkRunning ? "ยกเลิก" : "ล้าง",
+      secondaryCheck: checkRunning ? this.cancelCheck : ()=>{ clearInterval(this._poll); this.setState({checkUrl:"", checkJob:null, checkInvalid:false}); },
+      pfShow: !!pf,
+      pfDotStyle:"width:8px;height:8px;flex:none;border-radius:9999px;background:"+(!pf ? "var(--gray-300)" : pf.state==="ok" ? "var(--emerald-600)" : pf.state==="fail" ? "var(--rose-600)" : "var(--amber-600)"),
+      pfText: !pf ? "" : pf.state==="checking" ? "กำลังเปิดเว็บ "+hostOf(pf.url)+"…" : pf.state==="ok" ? "เปิดเว็บ "+pf.host+" ได้แล้ว"+(pf.title ? " — "+pf.title : "") : pf.error,
+      shownPct: Math.round(s.shown)+"%",
+      procBarStyle:"height:100%;width:"+s.shown+"%;background:var(--primary);border-radius:9999px;transition:width 400ms ease-out",
+      elapsedLabel: job ? fmtTime(elapsedSec*1000) : "",
+      runningTitle: (job && job.title) || "",
+      liveTitle: revealing ? "ตรวจเสร็จแล้ว" : (job && job.live && job.live.title) || "กำลังเริ่ม",
+      liveDetail: revealing ? "กำลังเตรียมผลคะแนน…" : (job && job.live && job.live.detail) || "",
+      procStages: (job && job.stages || []).map(st=>{
+        const done = st.status==="done", run = st.status==="running";
+        return {
+          label:st.label, time: done && st.sec!=null ? fmtTime(st.sec*1000) : "", icon: done ? "✓" : "",
+          iconStyle:"width:20px;height:20px;flex:none;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1;"+
+            (done ? "background:var(--emerald-600);color:#fff" : run ? "border:2px solid var(--primary);border-right-color:transparent;animation:sskspin 900ms linear infinite" : "border:2px solid var(--gray-300)"),
+          labelStyle:"flex:1;font-size:16px;"+(done ? "color:var(--foreground)" : run ? "color:var(--foreground);font-weight:600" : "color:var(--muted-fg)")
+        };
+      }),
+      hasMeasure: !!meas,
+      measureBadgeStyle:this.badge("muted"),
+      measureChips: meas ? [
+        ["เลื่อนจอแนวนอน", meas.hScroll ? "มี" : "ไม่มี", meas.hScroll],
+        ["ปุ่มเล็กกว่า 44px (มือถือ)", String(meas.smallTargets), meas.smallTargets>0],
+        ["contrast ไม่ผ่าน", String(meas.contrastFails), meas.contrastFails>0],
+        ["รูปเสีย / ไม่มี alt", meas.brokenImages+" / "+meas.missingAlt, meas.brokenImages+meas.missingAlt>0],
+        ["H1 ต่อหน้า", String(meas.h1), meas.h1!==1],
+        ["SEO tag ครบ", Object.values(meas.seo).filter(Boolean).length+" / 6", Object.values(meas.seo).some(v=>!v)]
+      ].map(([label, value, bad])=>({label, value, valueStyle:"font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:"+(bad ? "var(--rose-600)" : "var(--emerald-600)")})) : [],
+      measureShotMobile: (meas && meas.shot375) || "",
+      measureShotDesktop: (meas && meas.shot1440) || "",
+      measureShotMobileStyle:(meas && meas.shot375 ? "display:block" : "display:none")+";width:28%;height:160px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--border)",
+      measureShotDesktopStyle:(meas && meas.shot1440 ? "display:block" : "display:none")+";flex:1;min-width:0;height:160px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--border)",
+      tipText: TIPS[s.tipIdx % TIPS.length],
+      showSlow: checkRunning && elapsedSec > 150,
+      toggleLog:()=>this.setState(st=>({showLog:!st.showLog})), showLog:s.showLog,
+      logToggleLabel: s.showLog ? "ซ่อนรายละเอียดทางเทคนิค" : "ดูรายละเอียดทางเทคนิค",
+      checkLog: job ? job.log.slice(-8).map(l=>l.msg) : [],
+      failBadge: ({auth:"ยังไม่ได้ login", quota:"โควตาเต็ม", busy:"รอสักครู่", timeout:"ใช้เวลานานเกินไป", unreachable:"เปิดเว็บไม่ได้", http:"เปิดเว็บไม่ได้", probe:"เปิดเว็บไม่ได้", cancelled:"ยกเลิก"})[job && job.errorCode] || "ตรวจไม่สำเร็จ",
+      failBadgeStyle:this.badge(job && job.errorCode==="cancelled" ? "muted" : job && (job.errorCode==="quota" || job.errorCode==="busy") ? "preview" : "deprecated"),
+      failTitle: ({auth:"ต้อง login Claude CLI ก่อน", quota:"รอโควตารีเซ็ตแล้วลองใหม่", busy:"ระบบกำลังตรวจเว็บอื่นอยู่", timeout:"เว็บนี้ใช้เวลาตรวจนานเกินไป", unreachable:"เปิดเว็บนี้ไม่ได้", http:"เว็บตอบกลับเป็น error", probe:"เปิดเว็บด้วย browser ไม่สำเร็จ", cancelled:"ยกเลิกการตรวจแล้ว"})[job && job.errorCode] || "ตรวจไม่สำเร็จ",
+      failIsAuth: !!job && job.errorCode==="auth",
+      retryCheck:()=>{ if(job) this.runCheck(job.url); },
+      reportBadge: !job ? "ยังไม่มีรายงาน" : checkRunning || revealing ? "กำลังตรวจ" : res ? (res.total ?? "—")+" / 100" : "ล้มเหลว",
+      reportBadgeStyle: this.badge(!job ? "muted" : checkRunning || revealing ? "info" : res ? bandTone(bandOf(res.total)) : "deprecated"),
+      resultIdle: !job, resultRunning: checkRunning || revealing, resultError: !!job && job.status==="error", resultDone: !!res && s.revealed,
+      runningHost: job ? hostOf(job.url) : "", jobError: (job && job.error) || "",
+      totalRingStyle: ring(res ? res.total : null, 124),
+      totalLabel: res && res.total!=null ? String(res.total) : "—",
+      resultUrl: res ? (res.url || job.url) : "",
+      verdictLine: res ? ((res.verdictEmoji || "")+" "+(res.verdict || "")).trim() : "",
+      resultSummary: (res && res.summary) || "",
+      countChips: [["blocker","Blocker"],["high","High"],["medium","Medium"],["low","Low"]].map(([k, l])=>({label:l+" "+(counts[k] || 0), style:this.badge((counts[k] || 0)===0 ? "muted" : SEV[k][1])})),
+      groupCards: ["ux","ui","tech"].map(id=>{
+        const g = groupsById[id] || {}, v = g.score ?? null;
+        return {
+          name:{ux:"🧠 UX", ui:"🎨 UI", tech:"⚙️ Technical"}[id], scoreLabel: v==null ? "—" : String(v), ringStyle:ring(v, 68),
+          cover: g.inScope===false ? "ไม่ได้เลือกตรวจรอบนี้" : v==null ? "Not tested" : g.earned!=null && g.possible!=null ? fmtN(g.earned)+" / "+fmtN(g.possible)+" คะแนนที่ตรวจได้" : "น้ำหนัก "+(g.weight ?? "—")+"%"
+        };
+      }),
+      categoryRows: cats.map(c=>{
+        const tested = c.tested!==false && c.earned!=null, pct = tested && c.max ? Math.round(c.earned/c.max*100) : 0;
+        return {id:c.id, name:c.name, scoreLabel: tested ? fmtN(c.earned)+"/"+c.max : "—", barStyle:"height:100%;width:"+pct+"%;background:"+bandColor(tested ? bandOf(pct) : "na")};
+      }),
+      topIssues: issues.slice(0, 5).map(i=>{
+        const sv = SEV[i.severity] || SEV.low;
+        return {
+          sevLabel:sv[0], sevStyle:this.badge(sv[1]), groupLabel:(GRP[i.group] || i.group || "")+(i.category ? " "+i.category : ""), groupStyle:this.badge("info"),
+          meta:[i.recover ? "+"+i.recover+" คะแนน" : "", i.effort || ""].filter(Boolean).join(", "),
+          title:i.title || "", where:i.where || "", fix:i.fix || ""
+        };
+      }),
+      noIssues: !!res && issues.length===0,
+      moreIssuesLabel: issues.length > 5 ? "อีก "+(issues.length-5)+" ข้อ ดูในรายงานเต็ม" : "",
+      reportHref: (job && job.reportUrl) || "#",
+      reportDlHref: job ? (cloud ? (job.reportUrl || "#") : "/api/runs/"+job.id+"/download") : "#",
+      reportDlName: job && cloud && this.cloud.reports[job.id] ? this.cloud.reports[job.id].name : "",
+      reportDlStyle:(job && job.reportUrl ? "display:inline-flex" : "display:none")+";align-items:center;box-sizing:border-box;height:40px;line-height:1;padding:0 16px;border-radius:6px;background:var(--card);border:1px solid var(--border);color:var(--foreground);font-size:15px;font-weight:600;text-decoration:none",
+      reportLinkStyle:(job && job.reportUrl ? "display:inline-flex" : "display:none")+";align-items:center;height:40px;padding:0 18px;border-radius:6px;background:var(--primary);color:var(--primary-fg);font-size:15px;font-weight:600;text-decoration:none",
+      hasHistory: s.checkHistory.length > 0,
+      historyTitle: cloud ? "ประวัติการตรวจของคุณ" : "ประวัติการตรวจในเครื่องนี้",
+      historyRows: s.checkHistory.map(h=>({
+        url:h.url,
+        meta:new Date(h.startedAt).toLocaleString("th-TH", {dateStyle:"medium", timeStyle:"short"})+", "+({A:"Information", B:"E-Commerce", C:"Web App"}[h.type] || "ไม่ระบุประเภท")+({ux:", เฉพาะ UX", ui:", เฉพาะ UI"}[h.scope] || ""),
+        scoreLabel: h.status==="running" ? "กำลังตรวจ" : h.status==="error" ? "ล้มเหลว" : h.total!=null ? h.total+" / 100" : "—",
+        scoreStyle:this.badge(h.status==="running" ? "info" : h.status==="error" ? "deprecated" : bandTone(bandOf(h.total)))+";align-self:center",
+        open:()=>this.openRun(h.id),
+        dlHref: cloud ? ((this.cloud.reports[h.id] || {}).url || "#") : "/api/runs/"+h.id+"/download",
+        dlName: cloud && this.cloud.reports[h.id] ? this.cloud.reports[h.id].name : "",
+        dl: cloud ? (e)=>this.cloudDownload(h.id, e) : ()=>{},
+        dlStyle:(h.reportUrl && h.status==="done" ? "display:inline-flex" : "display:none")+";align-items:center;justify-content:center;box-sizing:border-box;height:34px;line-height:1;margin:0;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--foreground);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;flex:none;text-decoration:none"
+      })),
 
       isStorybook:s.page==="storybook" && !blocked,
       isBrand:s.page==="brand", isAssets:s.page==="assets", isSkills:s.page==="skills",
